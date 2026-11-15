@@ -131,7 +131,7 @@ export default function Footer({
             </li>
             <li>
               <a 
-                href="/lands" 
+                href="/lands/" 
                 onClick={handleListingsClick}
                 className="hover:text-white transition cursor-pointer"
               >
@@ -182,7 +182,7 @@ export default function Footer({
           <ul className="space-y-2 text-sm">
             <li>
               <a 
-                href="https://blog.thegloballandlord.com" 
+                href="https://blog.thegloballandlord.com/" 
                 target="_blank" 
                 rel="noreferrer"
                 className="hover:text-white transition"
@@ -192,7 +192,7 @@ export default function Footer({
             </li>
             <li>
               <a 
-                href="/terms" 
+                href="/terms/" 
                 onClick={handleTermsClick}
                 className="hover:text-white transition cursor-pointer"
               >
@@ -201,7 +201,7 @@ export default function Footer({
             </li>
             <li>
               <a 
-                href="/privacy" 
+                href="/privacy/" 
                 onClick={handlePrivacyClick}
                 className="hover:text-white transition cursor-pointer"
               >

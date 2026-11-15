@@ -19,6 +19,7 @@ import { properties } from './data/listings'
 import {
   getViewFromLocation,
   getPropertyFromUrl,
+  getPropertyUrlPath,
   syncDocumentSeo,
 } from './utils/seo'
 
@@ -40,8 +41,15 @@ export default function App({ initialUrl } = {}) {
   const [loginOpen, setLoginOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
   const [selectedProperty, setSelectedProperty] = useState(() => {
+    if (initialUrl) {
+      return getPropertyFromUrl(initialUrl, '', '')
+    }
     if (typeof window !== 'undefined') {
-      return getPropertyFromUrl(window.location.search, window.location.hash)
+      return getPropertyFromUrl(
+        window.location.pathname,
+        window.location.search,
+        window.location.hash
+      )
     }
     return null
   })
@@ -101,11 +109,11 @@ export default function App({ initialUrl } = {}) {
     })
   }, [showToast])
 
-  // Share handler using clean, crawlable URL path
+  // Share handler using clean, crawlable URL path (/lands/:slug)
   const handleShare = useCallback(async (property) => {
     if (!property) return
-    const targetSlug = property.slug || property.id
-    const shareUrl = `${window.location.origin}/lands?property=${targetSlug}`
+    const propertyPath = getPropertyUrlPath(property)
+    const shareUrl = `${window.location.origin}${propertyPath}`
 
     const shareData = {
       title: `${property.title} | GlobalLandlord`,
@@ -151,7 +159,7 @@ export default function App({ initialUrl } = {}) {
     const handleUrlChange = () => {
       const { pathname, search, hash } = window.location
 
-      const matchedProperty = getPropertyFromUrl(search, hash)
+      const matchedProperty = getPropertyFromUrl(pathname, search, hash)
       if (matchedProperty) {
         setSelectedProperty(matchedProperty)
       } else {
@@ -179,13 +187,14 @@ export default function App({ initialUrl } = {}) {
       }
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
+    setSelectedProperty(null)
     setCurrentView(viewName)
   }
 
   const goToHome = () => navigateToPath('/', 'home')
-  const openAllLands = () => navigateToPath('/lands', 'all-lands')
-  const openTerms = () => navigateToPath('/terms', 'terms')
-  const openPrivacy = () => navigateToPath('/privacy', 'privacy')
+  const openAllLands = () => navigateToPath('/lands/', 'all-lands')
+  const openTerms = () => navigateToPath('/terms/', 'terms')
+  const openPrivacy = () => navigateToPath('/privacy/', 'privacy')
 
   const openLogin = () => setLoginOpen(true)
   const closeLogin = () => setLoginOpen(false)
@@ -199,17 +208,16 @@ export default function App({ initialUrl } = {}) {
     setSelectedProperty(fullProperty)
 
     if (typeof window !== 'undefined' && fullProperty) {
-      const slug = fullProperty.slug || fullProperty.id
-      const basePath = window.location.pathname === '/lands' ? '/lands' : '/'
-      window.history.replaceState({}, '', `${basePath}?property=${slug}`)
+      const cleanPropertyPath = getPropertyUrlPath(fullProperty)
+      window.history.pushState({}, '', cleanPropertyPath)
     }
   }
 
   const closeProperty = () => {
     setSelectedProperty(null)
     if (typeof window !== 'undefined') {
-      const cleanPath = window.location.pathname || '/'
-      window.history.replaceState({}, '', cleanPath)
+      const fallbackPath = currentView === 'all-lands' ? '/lands/' : '/'
+      window.history.pushState({}, '', fallbackPath)
     }
   }
 

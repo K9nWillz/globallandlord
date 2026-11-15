@@ -1,12 +1,32 @@
-import { properties, seoFaqs, agents } from '../data/listings'
+import { properties, seoFaqs, agents } from '../data/listings.js'
 
 export const SITE_URL = 'https://thegloballandlord.com'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/Assets/BG.jpg`
 
+export function getPropertySlug(property) {
+  if (!property) return ''
+  if (property.slug) return property.slug
+  return String(property.title || property.id)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
+}
+
+export function getPropertyUrlPath(property) {
+  const slug = getPropertySlug(property)
+  return `/lands/${slug}/`
+}
+
 export function getViewFromLocation(pathname = '/', search = '', hash = '') {
   const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/'
 
-  if (cleanPath === '/lands' || cleanPath === '/all-lands' || hash === '#all-lands' || hash === '#lands') {
+  if (
+    cleanPath === '/lands' ||
+    cleanPath === '/all-lands' ||
+    cleanPath.startsWith('/lands/') ||
+    hash === '#all-lands' ||
+    hash === '#lands'
+  ) {
     return 'all-lands'
   }
   if (cleanPath === '/terms' || hash === '#terms') {
@@ -18,14 +38,22 @@ export function getViewFromLocation(pathname = '/', search = '', hash = '') {
   return 'home'
 }
 
-export function getPropertyFromUrl(search = '', hash = '') {
+export function getPropertyFromUrl(pathname = '/', search = '', hash = '') {
   let slugOrId = null
 
-  if (search) {
+  // 1. Check clean path: /lands/:slug/
+  const cleanPath = (pathname || '/').replace(/\/+$/, '')
+  if (cleanPath.startsWith('/lands/')) {
+    slugOrId = decodeURIComponent(cleanPath.slice('/lands/'.length).split('/')[0])
+  }
+
+  // 2. Fallback to query param: ?property=:slug
+  if (!slugOrId && search) {
     const params = new URLSearchParams(search)
     slugOrId = params.get('property')
   }
 
+  // 3. Fallback to legacy hash: #property=:slug
   if (!slugOrId && hash && hash.includes('property=')) {
     slugOrId = hash.split('property=')[1]?.split('&')[0]
   }
@@ -34,15 +62,17 @@ export function getPropertyFromUrl(search = '', hash = '') {
 
   return (
     properties.find(
-      (p) => String(p.id) === String(slugOrId) || p.slug === slugOrId
+      (p) =>
+        String(p.id) === String(slugOrId) ||
+        getPropertySlug(p) === slugOrId
     ) || null
   )
 }
 
 export function getRouteSeoMeta(view = 'home', selectedProperty = null) {
   if (selectedProperty) {
-    const propSlug = selectedProperty.slug || selectedProperty.id
-    const canonical = `${SITE_URL}/lands?property=${propSlug}`
+    const propPath = getPropertyUrlPath(selectedProperty)
+    const canonical = `${SITE_URL}${propPath}`
     const title = `${selectedProperty.title} – ${selectedProperty.price} | Verified C of O Land in ${selectedProperty.city || 'Abakaliki'}, Ebonyi`
     const description = `${selectedProperty.title} at ${selectedProperty.address}. ${selectedProperty.plots} plots (${selectedProperty.area}) with ${selectedProperty.titleDeed}. Price: ${selectedProperty.price}. Book a physical or diaspora video inspection with GlobalLandlord.`
     const ogImage = selectedProperty.img?.startsWith('http')
@@ -64,7 +94,7 @@ export function getRouteSeoMeta(view = 'home', selectedProperty = null) {
       title: 'All Verified Land Listings in Abakaliki & Ebonyi State | GlobalLandlord',
       description:
         'Browse 100% verified C of O and Registered Survey land plots in GRA Abakaliki, Centenary City, International Market Corridor, and Ntezi Ebonyi State. Instant physical beacon allocation.',
-      canonical: `${SITE_URL}/lands`,
+      canonical: `${SITE_URL}/lands/`,
       ogImage: `${SITE_URL}/Assets/three.jpg`,
       ogType: 'website',
       keywords:
@@ -77,7 +107,7 @@ export function getRouteSeoMeta(view = 'home', selectedProperty = null) {
       title: 'Terms of Service & Land Acquisition Protocol | GlobalLandlord Nigeria',
       description:
         'Review GlobalLandlord Terms of Service covering C of O title verification, Ebonyi State Ministry of Lands charting, corporate payment security, and physical survey beacon allocation.',
-      canonical: `${SITE_URL}/terms`,
+      canonical: `${SITE_URL}/terms/`,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
       keywords:
@@ -90,7 +120,7 @@ export function getRouteSeoMeta(view = 'home', selectedProperty = null) {
       title: 'Privacy Policy & NDPA Data Protection Compliance | GlobalLandlord',
       description:
         'Learn how GlobalLandlord protects client KYC records, Deed of Assignment details, and diaspora investor data under the Nigeria Data Protection Act (NDPA).',
-      canonical: `${SITE_URL}/privacy`,
+      canonical: `${SITE_URL}/privacy/`,
       ogImage: DEFAULT_OG_IMAGE,
       ogType: 'website',
       keywords:
@@ -179,7 +209,7 @@ export function buildStructuredDataGraph(view = 'home', selectedProperty = null)
     publisher: { '@id': `${SITE_URL}/#organization` },
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${SITE_URL}/lands?q={search_term_string}`,
+      target: `${SITE_URL}/lands/?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   }
@@ -190,30 +220,33 @@ export function buildStructuredDataGraph(view = 'home', selectedProperty = null)
     name: 'Verified C of O Land Estates in Abakaliki & Ebonyi State',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',
     numberOfItems: properties.length,
-    itemListElement: properties.map((prop, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Product',
-        '@id': `${SITE_URL}/lands?property=${prop.slug}`,
-        name: prop.title,
-        description: `${prop.description} Located at ${prop.address}. Title: ${prop.titleDeed}.`,
-        image: `${SITE_URL}${prop.img}`,
-        url: `${SITE_URL}/lands?property=${prop.slug}`,
-        brand: {
-          '@type': 'Brand',
-          name: 'GlobalLandlord',
+    itemListElement: properties.map((prop, index) => {
+      const propUrl = `${SITE_URL}${getPropertyUrlPath(prop)}`
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': 'Product',
+          '@id': propUrl,
+          name: prop.title,
+          description: `${prop.description} Located at ${prop.address}. Title: ${prop.titleDeed}.`,
+          image: `${SITE_URL}${prop.img}`,
+          url: propUrl,
+          brand: {
+            '@type': 'Brand',
+            name: 'GlobalLandlord',
+          },
+          offers: {
+            '@type': 'Offer',
+            url: propUrl,
+            priceCurrency: 'NGN',
+            price: String(prop.numericPrice || 0),
+            availability: 'https://schema.org/InStock',
+            seller: { '@id': `${SITE_URL}/#organization` },
+          },
         },
-        offers: {
-          '@type': 'Offer',
-          url: `${SITE_URL}/lands?property=${prop.slug}`,
-          priceCurrency: 'NGN',
-          price: String(prop.numericPrice || 0),
-          availability: 'https://schema.org/InStock',
-          seller: { '@id': `${SITE_URL}/#organization` },
-        },
-      },
-    })),
+      }
+    }),
   }
 
   const faqSchema = {
@@ -243,21 +276,21 @@ export function buildStructuredDataGraph(view = 'home', selectedProperty = null)
       '@type': 'ListItem',
       position: 2,
       name: 'All Land Listings',
-      item: `${SITE_URL}/lands`,
+      item: `${SITE_URL}/lands/`,
     })
   } else if (view === 'terms') {
     breadcrumbs.push({
       '@type': 'ListItem',
       position: 2,
       name: 'Terms of Service',
-      item: `${SITE_URL}/terms`,
+      item: `${SITE_URL}/terms/`,
     })
   } else if (view === 'privacy') {
     breadcrumbs.push({
       '@type': 'ListItem',
       position: 2,
       name: 'Privacy Policy',
-      item: `${SITE_URL}/privacy`,
+      item: `${SITE_URL}/privacy/`,
     })
   }
 
@@ -266,7 +299,7 @@ export function buildStructuredDataGraph(view = 'home', selectedProperty = null)
       '@type': 'ListItem',
       position: 3,
       name: selectedProperty.title,
-      item: `${SITE_URL}/lands?property=${selectedProperty.slug || selectedProperty.id}`,
+      item: `${SITE_URL}${getPropertyUrlPath(selectedProperty)}`,
     })
   }
 

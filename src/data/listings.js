@@ -429,7 +429,7 @@ export const testimonials = [
 
 export const navLinks = [
   { label: 'Home', href: '/' },
-  { label: 'Listings', href: '/lands' },
+  { label: 'Listings', href: '/lands/' },
   { label: 'Buyer Guide', href: '/#buyer-guide' },
   { label: 'Sales Partners', href: '/#agents' },
   { label: 'Contact', href: '#contact' },

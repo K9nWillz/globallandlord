@@ -1,4 +1,5 @@
 import React from 'react'
+import { getPropertyUrlPath } from '../utils/seo'
 
 export default function PropertyCard({ 
   property, 
@@ -8,6 +9,14 @@ export default function PropertyCard({
   onShare 
 }) {
   const { title, address, price, plots, area, tag, featured, img, imageAlt } = property
+  const propertyUrl = getPropertyUrlPath(property)
+
+  const handleMoreInfoClick = (e) => {
+    if (onSelect) {
+      e.preventDefault()
+      onSelect(property)
+    }
+  }
 
   return (
     <article className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition group flex flex-col justify-between h-full relative">
@@ -38,7 +47,9 @@ export default function PropertyCard({
 
         <div className="p-5">
           <h3 className="font-display font-bold text-lg text-gray-900 line-clamp-1 group-hover:text-brand-500 transition-colors">
-            {title}
+            <a href={propertyUrl} onClick={handleMoreInfoClick} className="hover:underline">
+              {title}
+            </a>
           </h3>
           {address && (
             <p className="text-sm text-gray-500 mt-1 flex items-center gap-1 line-clamp-1">
@@ -70,13 +81,13 @@ export default function PropertyCard({
           
           <div className="flex items-center gap-2">
             {onSelect && (
-              <button
-                type="button"
-                onClick={() => onSelect(property)}
-                className="px-3.5 py-1.5 bg-gray-900 hover:bg-brand-500 text-white text-xs font-bold rounded-lg transition active:scale-95 cursor-pointer shadow-xs whitespace-nowrap"
+              <a
+                href={propertyUrl}
+                onClick={handleMoreInfoClick}
+                className="px-3.5 py-1.5 bg-gray-900 hover:bg-brand-500 text-white text-xs font-bold rounded-lg transition active:scale-95 cursor-pointer shadow-xs whitespace-nowrap inline-block"
               >
                 More Info
-              </button>
+              </a>
             )}
 
             <div className="flex gap-1 text-gray-400">

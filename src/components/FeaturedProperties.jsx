@@ -44,7 +44,7 @@ export default function FeaturedProperties({
 
         <div className="text-center mt-12">
           <a
-            href="/lands"
+            href="/lands/"
             onClick={handleViewMoreClick}
             className="btn-brand !bg-transparent !text-ink !border !border-ink hover:!bg-ink hover:!text-white transition cursor-pointer shadow-xs active:scale-95"
           >

@@ -1,57 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://thegloballandlord.com/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://thegloballandlord.com/Assets/BG.jpg</image:loc>
+      <image:title>GlobalLandlord Verified C of O Land Estates in Abakaliki, Ebonyi State</image:title>
+      <image:caption>Verified residential and commercial land layouts in Abakaliki and Ebonyi State, Nigeria.</image:caption>
+    </image:image>
   </url>
   <url>
-    <loc>https://thegloballandlord.com/lands</loc>
+    <loc>https://thegloballandlord.com/lands/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://thegloballandlord.com/lands?property=noble-estate-gra</loc>
+    <loc>https://thegloballandlord.com/terms/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thegloballandlord.com/lands?property=international-market-property</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thegloballandlord.com/lands?property=flourish-garden-estate</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thegloballandlord.com/lands?property=crestmark-city-estate-phase-1</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thegloballandlord.com/lands?property=crestmark-city-estate-phase-2</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://thegloballandlord.com/terms</loc>
-    <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://thegloballandlord.com/privacy</loc>
+    <loc>https://thegloballandlord.com/privacy/</loc>
     <lastmod>2026-11-15</lastmod>
-    <changefreq>yearly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://thegloballandlord.com/lands/noble-estate-gra/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thegloballandlord.com/Assets/three.jpg</image:loc>
+      <image:title>Noble Estate (GRA) - ₦25,000,000 Per Plot (C of O Available (Certificate of Occupancy))</image:title>
+      <image:caption>Noble Estate (GRA) located at Off Ezza Road, GRA (near Presco Junction), Abakaliki. High-end residential land situated inside the prestigious GRA corridor in Abakaliki with instant allocation, registered Certificate of Occupancy (C of O), and immediate access to tarred road networks.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://thegloballandlord.com/lands/international-market-property/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thegloballandlord.com/Assets/four.jpg</image:loc>
+      <image:title>International Market Property - ₦110,000,000 (C of O Available (Certificate of Occupancy))</image:title>
+      <image:caption>International Market Property located at Azuiyi Udene / Intl Market Corridor, Abakaliki. Prime commercial land strategically positioned right along the high-traffic International Market corridor in Abakaliki. Ideal for shopping plazas, commercial warehouses, boutique hotels, or major logistics hubs.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://thegloballandlord.com/lands/flourish-garden-estate/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thegloballandlord.com/Assets/five.jpg</image:loc>
+      <image:title>Flourish Garden Estate - ₦2,500,000 Per Plot (C of O Available (Registered Survey &amp; Layout Approved))</image:title>
+      <image:caption>Flourish Garden Estate located at Ntezi, Ebonyi State. Budget-friendly strategic land banking opportunity in Ntezi, Ebonyi State with expansive dry acreage along the Enugu-Abakaliki Expressway transit corridor.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://thegloballandlord.com/lands/crestmark-city-estate-phase-1/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thegloballandlord.com/Assets/two.jpg</image:loc>
+      <image:title>CrestMark City Estate (Phase 1) - ₦9,500,000 Per Plot (C of O Available (Certificate of Occupancy))</image:title>
+      <image:caption>CrestMark City Estate (Phase 1) located at Centenary City Corridor, Abakaliki. Master-planned modern residential estate located directly along the booming Centenary City corridor in Abakaliki, structured for luxury private villas and high-income rentals.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://thegloballandlord.com/lands/crestmark-city-estate-phase-2/</loc>
+    <lastmod>2026-11-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://thegloballandlord.com/Assets/one.jpg</image:loc>
+      <image:title>CrestMark City Estate (Phase 2) - ₦7,000,000 Per Plot (C of O Available (Certificate of Occupancy))</image:title>
+      <image:caption>CrestMark City Estate (Phase 2) located at Centenary City Corridor, Abakaliki. Strategic Phase 2 extension in Centenary City, Abakaliki offering high early-stage appreciation margins for smart land investors looking to hold, sell, or build.</image:caption>
+    </image:image>
   </url>
 </urlset>
