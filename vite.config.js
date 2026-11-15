@@ -7,6 +7,7 @@ export default defineConfig({
     react(),
     vitePrerenderPlugin({
       renderTarget: '#root',
+      additionalPrerenderRoutes: ['/lands', '/terms', '/privacy'],
     }),
   ],
   server: {
@@ -14,4 +15,3 @@ export default defineConfig({
     port: 3000,
   },
 })
-

@@ -1,6 +1,8 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import { properties } from '../data/listings'
 import PropertyCard from './PropertyCard'
+import LandBuyerGuide from './LandBuyerGuide'
+import SeoFaqSection from './SeoFaqSection'
 import Footer from './Footer'
 
 const filterStates = [
@@ -28,6 +30,17 @@ export default function AllLandsPage({
   const [sortBy, setSortBy] = useState('featured')
   const [showOnlyFavorites, setShowOnlyFavorites] = useState(false)
   const [selectedTag, setSelectedTag] = useState('all')
+
+  // Support ?q= query string from SearchAction schema or shared URLs
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.search) {
+      const params = new URLSearchParams(window.location.search)
+      const q = params.get('q')
+      if (q) {
+        setSearchTerm(q)
+      }
+    }
+  }, [])
 
   // Filter and sort properties
   const filteredProperties = useMemo(() => {
@@ -117,18 +130,21 @@ export default function AllLandsPage({
       <header className="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-xs">
         <div className="container-app h-20 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={onGoHome}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault()
+                onGoHome()
+              }}
               aria-label="Back to home page"
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-700 hover:text-brand-500 bg-gray-100 hover:bg-gray-200 px-3.5 py-2 rounded-lg transition cursor-pointer"
             >
               <span>←</span>
               <span>Back to Home</span>
-            </button>
+            </a>
 
             <a
-              href="#home"
+              href="/"
               onClick={(e) => {
                 e.preventDefault()
                 onGoHome()
@@ -153,6 +169,7 @@ export default function AllLandsPage({
                 className={`h-4 w-4 ${showOnlyFavorites ? 'fill-brand-500 text-brand-500' : 'text-gray-500'}`}
                 viewBox="0 0 20 20"
                 fill="currentColor"
+                aria-hidden="true"
               >
                 <path d="M9.653 16.915l-.005-.003-.019-.01a20.759 20.759 0 01-1.162-.682 22.045 22.045 0 01-2.582-1.9C4.045 12.733 2 10.352 2 7.5 2 5.015 4.015 3 6.5 3c1.298 0 2.494.634 3.5 1.9C11.006 3.634 12.202 3 13.5 3 15.985 3 18 5.015 18 7.5c0 2.852-2.044 5.233-3.885 6.82a22.049 22.049 0 01-3.744 2.582l-.019.01-.005.003h-.001a.752.752 0 01-.69.001l-.002-.001z" />
               </svg>
@@ -172,12 +189,12 @@ export default function AllLandsPage({
                 All Land <span className="text-brand-500">Listings</span>
               </h1>
               <p className="mt-3 text-gray-300 text-sm md:text-base max-w-2xl leading-relaxed">
-                Filter and sort verified estate layouts and commercial plots across Ebonyi State with verified titles.
+                Filter and sort verified estate layouts and commercial plots across Abakaliki and Ebonyi State with verified C of O and Registered Survey titles.
               </p>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="bg-white/10 px-4 py-2 rounded-xl text-xs font-semibold border border-white/10">
+              <span className="bg-white/10 px-4 py-2 rounded-xl text-xs font-semibold border border-white/10 tabular-nums">
                 {properties.length} Verified Plots Available
               </span>
             </div>
@@ -198,12 +215,14 @@ export default function AllLandsPage({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by estate name, street, corridor, or landmarks..."
+                aria-label="Search land listings"
                 className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
               />
               <svg
                 className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"
                 viewBox="0 0 20 20"
                 fill="currentColor"
+                aria-hidden="true"
               >
                 <path
                   fillRule="evenodd"
@@ -215,6 +234,7 @@ export default function AllLandsPage({
                 <button
                   type="button"
                   onClick={() => setSearchTerm('')}
+                  aria-label="Clear search"
                   className="absolute right-3 top-3 text-gray-400 hover:text-gray-600 text-xs bg-gray-200 rounded-full h-5 w-5 flex items-center justify-center cursor-pointer"
                 >
                   ✕
@@ -227,6 +247,7 @@ export default function AllLandsPage({
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
+                aria-label="Sort properties"
                 className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
               >
                 <option value="featured">Sort: Featured First</option>
@@ -242,6 +263,7 @@ export default function AllLandsPage({
               <select
                 value={selectedPriceRange}
                 onChange={(e) => setSelectedPriceRange(e.target.value)}
+                aria-label="Filter by price range"
                 className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
               >
                 <option value="all">Price: All Ranges</option>
@@ -309,8 +331,8 @@ export default function AllLandsPage({
         {/* Results Header */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-sm font-semibold text-gray-600">
-            Showing <span className="text-brand-500 font-bold">{filteredProperties.length}</span> of{' '}
-            <span className="text-gray-900 font-bold">{properties.length}</span> land portfolios
+            Showing <span className="text-brand-500 font-bold tabular-nums">{filteredProperties.length}</span> of{' '}
+            <span className="text-gray-900 font-bold tabular-nums">{properties.length}</span> land portfolios
           </p>
 
           {hasActiveFilters && (
@@ -387,11 +409,15 @@ export default function AllLandsPage({
               onClick={handleResetFilters}
               className="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-display font-semibold text-xs rounded-xl shadow-md transition cursor-pointer"
             >
-              Reset Filters & View All
+              Reset Filters &amp; View All
             </button>
           </div>
         )}
       </main>
+
+      {/* Buyer Guide & FAQs on Catalog Page for Search Visitors */}
+      <LandBuyerGuide onOpenContact={onOpenContact} />
+      <SeoFaqSection onOpenContact={onOpenContact} />
 
       {/* Footer */}
       <Footer

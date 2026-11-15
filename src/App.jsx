@@ -4,6 +4,8 @@ import Hero from './components/Hero'
 import FeaturedProperties from './components/FeaturedProperties'
 import WhyChooseUs from './components/WhyChooseUs'
 import DiscoverProperties from './components/DiscoverProperties'
+import LandBuyerGuide from './components/LandBuyerGuide'
+import SeoFaqSection from './components/SeoFaqSection'
 import Agents from './components/Agents'
 import Testimonials from './components/Testimonials'
 import Footer from './components/Footer'
@@ -14,12 +16,35 @@ import AllLandsPage from './components/AllLandsPage'
 import TermsOfServicePage from './components/TermsOfServicePage'
 import PrivacyPolicyPage from './components/PrivacyPolicyPage'
 import { properties } from './data/listings'
+import {
+  getViewFromLocation,
+  getPropertyFromUrl,
+  syncDocumentSeo,
+} from './utils/seo'
 
-export default function App() {
-  const [currentView, setCurrentView] = useState('home') // 'home' | 'all-lands' | 'terms' | 'privacy'
+export default function App({ initialUrl } = {}) {
+  const [currentView, setCurrentView] = useState(() => {
+    if (initialUrl) {
+      return getViewFromLocation(initialUrl, '', '')
+    }
+    if (typeof window !== 'undefined') {
+      return getViewFromLocation(
+        window.location.pathname,
+        window.location.search,
+        window.location.hash
+      )
+    }
+    return 'home'
+  })
+
   const [loginOpen, setLoginOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
-  const [selectedProperty, setSelectedProperty] = useState(null)
+  const [selectedProperty, setSelectedProperty] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return getPropertyFromUrl(window.location.search, window.location.hash)
+    }
+    return null
+  })
   const [toastMessage, setToastMessage] = useState('')
 
   // Favorites state persisted in localStorage
@@ -37,6 +62,11 @@ export default function App() {
     }
     return new Set()
   })
+
+  // Synchronize document title, meta description, canonical URL, OpenGraph, and JSON-LD schema
+  useEffect(() => {
+    syncDocumentSeo(currentView, selectedProperty)
+  }, [currentView, selectedProperty])
 
   // Toast notification helper
   const showToast = useCallback((msg) => {
@@ -71,26 +101,26 @@ export default function App() {
     })
   }, [showToast])
 
-  // Share handler
+  // Share handler using clean, crawlable URL path
   const handleShare = useCallback(async (property) => {
     if (!property) return
     const targetSlug = property.slug || property.id
-    const shareUrl = `${window.location.origin}${window.location.pathname}#property=${targetSlug}`
+    const shareUrl = `${window.location.origin}/lands?property=${targetSlug}`
 
     const shareData = {
       title: `${property.title} | GlobalLandlord`,
-      text: `Check out ${property.title} (${property.address || ''}) for ${property.price} on GlobalLandlord!`,
+      text: `Check out ${property.title} (${property.address || 'Abakaliki, Ebonyi State'}) for ${property.price} on GlobalLandlord!`,
       url: shareUrl,
     }
 
     if (navigator.share) {
       try {
         await navigator.share(shareData)
-        showToast('Shared successfully! 🚀')
+        showToast('Shared successfully!')
         return
       } catch (err) {
         if (err.name === 'AbortError') {
-          return // User cancelled
+          return
         }
       }
     }
@@ -110,96 +140,90 @@ export default function App() {
         document.execCommand('copy')
         document.body.removeChild(textArea)
       }
-      showToast('Link copied to clipboard! 📋')
+      showToast('Link copied to clipboard!')
     } catch (err) {
       showToast('Could not copy link.')
     }
   }, [showToast])
 
-  // Hash router
+  // Synchronize with browser History API (popstate) and legacy hash links (hashchange)
   useEffect(() => {
-    const handleUrlTarget = () => {
-      const hash = window.location.hash || ''
+    const handleUrlChange = () => {
+      const { pathname, search, hash } = window.location
 
-      // Check property modal hash
-      if (hash.includes('property=')) {
-        const idOrSlug = hash.split('property=')[1]
-        const matched = properties.find(
-          (property) =>
-            String(property.id) === idOrSlug ||
-            property.slug === idOrSlug
-        )
-        if (matched) {
-          setSelectedProperty(matched)
-        }
-        return
+      const matchedProperty = getPropertyFromUrl(search, hash)
+      if (matchedProperty) {
+        setSelectedProperty(matchedProperty)
+      } else {
+        setSelectedProperty(null)
       }
 
-      // Check view hashes
-      if (hash === '#all-lands' || hash === '#lands') {
-        setCurrentView('all-lands')
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      } else if (hash === '#terms') {
-        setCurrentView('terms')
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      } else if (hash === '#privacy') {
-        setCurrentView('privacy')
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-      } else if (hash === '#home' || hash === '' || hash === '#listings' || hash === '#agents' || hash === '#contact') {
-        setCurrentView('home')
-      }
+      const nextView = getViewFromLocation(pathname, search, hash)
+      setCurrentView(nextView)
     }
 
-    handleUrlTarget()
-    window.addEventListener('hashchange', handleUrlTarget)
+    handleUrlChange()
+    window.addEventListener('popstate', handleUrlChange)
+    window.addEventListener('hashchange', handleUrlChange)
 
     return () => {
-      window.removeEventListener('hashchange', handleUrlTarget)
+      window.removeEventListener('popstate', handleUrlChange)
+      window.removeEventListener('hashchange', handleUrlChange)
     }
   }, [])
 
-  const goToHome = () => {
-    window.location.hash = '#home'
-    setCurrentView('home')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  const navigateToPath = (path, viewName) => {
+    if (typeof window !== 'undefined') {
+      if (window.location.pathname !== path || window.location.search || window.location.hash) {
+        window.history.pushState({}, '', path)
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    setCurrentView(viewName)
   }
 
-  const openAllLands = () => {
-    window.location.hash = '#all-lands'
-    setCurrentView('all-lands')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const openTerms = () => {
-    window.location.hash = '#terms'
-    setCurrentView('terms')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const openPrivacy = () => {
-    window.location.hash = '#privacy'
-    setCurrentView('privacy')
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  const goToHome = () => navigateToPath('/', 'home')
+  const openAllLands = () => navigateToPath('/lands', 'all-lands')
+  const openTerms = () => navigateToPath('/terms', 'terms')
+  const openPrivacy = () => navigateToPath('/privacy', 'privacy')
 
   const openLogin = () => setLoginOpen(true)
   const closeLogin = () => setLoginOpen(false)
   const openContact = () => setContactOpen(true)
   const closeContact = () => setContactOpen(false)
-  const selectProperty = (property) => setSelectedProperty(property)
-  const closeProperty = () => setSelectedProperty(null)
+
+  const selectProperty = (property) => {
+    // Ensure we have full property details if clicked from DiscoverProperties carousel
+    const fullProperty =
+      properties.find((p) => p.id === property?.id || p.slug === property?.slug) || property
+    setSelectedProperty(fullProperty)
+
+    if (typeof window !== 'undefined' && fullProperty) {
+      const slug = fullProperty.slug || fullProperty.id
+      const basePath = window.location.pathname === '/lands' ? '/lands' : '/'
+      window.history.replaceState({}, '', `${basePath}?property=${slug}`)
+    }
+  }
+
+  const closeProperty = () => {
+    setSelectedProperty(null)
+    if (typeof window !== 'undefined') {
+      const cleanPath = window.location.pathname || '/'
+      window.history.replaceState({}, '', cleanPath)
+    }
+  }
 
   return (
     <div className="min-h-screen bg-white overflow-x-hidden w-full text-ink font-body">
 
       {/* Floating Global Action Toast */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl shadow-2xl border border-gray-700 flex items-center gap-2 animate-fade-in transition-all">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl shadow-2xl border border-gray-700 flex items-center gap-2 transition-all">
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* VIEW: All Lands Catalog */}
+      {/* VIEW: All Lands Catalog (/lands) */}
       {currentView === 'all-lands' && (
         <AllLandsPage
           onGoHome={goToHome}
@@ -213,7 +237,7 @@ export default function App() {
         />
       )}
 
-      {/* VIEW: Terms of Service */}
+      {/* VIEW: Terms of Service (/terms) */}
       {currentView === 'terms' && (
         <TermsOfServicePage
           onGoHome={goToHome}
@@ -223,7 +247,7 @@ export default function App() {
         />
       )}
 
-      {/* VIEW: Privacy Policy */}
+      {/* VIEW: Privacy Policy (/privacy) */}
       {currentView === 'privacy' && (
         <PrivacyPolicyPage
           onGoHome={goToHome}
@@ -233,10 +257,9 @@ export default function App() {
         />
       )}
 
-      {/* VIEW: Home View (Original Layout Preserved) */}
+      {/* VIEW: Home View (/) */}
       {currentView === 'home' && (
         <>
-          {/* ==================== NAVBAR ==================== */}
           <Navbar
             onOpenLogin={openLogin}
             onOpenContact={openContact}
@@ -245,36 +268,40 @@ export default function App() {
             currentView={currentView}
           />
 
-          {/* ==================== HERO ==================== */}
-          <Hero />
+          <main>
+            <Hero />
 
-          {/* ==================== FEATURED PROPERTIES ==================== */}
-          <FeaturedProperties
-            onSelectProperty={selectProperty}
-            onViewAllLands={openAllLands}
-            favorites={favorites}
-            onToggleFavorite={handleToggleFavorite}
-            onShare={handleShare}
-          />
+            <FeaturedProperties
+              onSelectProperty={selectProperty}
+              onViewAllLands={openAllLands}
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+              onShare={handleShare}
+            />
 
-          {/* ==================== WHY CHOOSE US ==================== */}
-          <WhyChooseUs />
+            <WhyChooseUs />
 
-          {/* ==================== DISCOVER PROPERTIES ==================== */}
-          <DiscoverProperties
-            onSelectProperty={selectProperty}
-            favorites={favorites}
-            onToggleFavorite={handleToggleFavorite}
-            onShare={handleShare}
-          />
+            <DiscoverProperties
+              onSelectProperty={selectProperty}
+              favorites={favorites}
+              onToggleFavorite={handleToggleFavorite}
+              onShare={handleShare}
+            />
 
-          {/* ==================== AGENTS ==================== */}
-          <Agents />
+            <LandBuyerGuide
+              onViewAllLands={openAllLands}
+              onOpenContact={openContact}
+            />
 
-          {/* ==================== TESTIMONIALS ==================== */}
-          <Testimonials />
+            <Agents />
 
-          {/* ==================== FOOTER ==================== */}
+            <Testimonials />
+
+            <SeoFaqSection
+              onOpenContact={openContact}
+            />
+          </main>
+
           <Footer
             onOpenContact={openContact}
             onOpenTerms={openTerms}

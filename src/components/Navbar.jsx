@@ -23,6 +23,17 @@ export default function Navbar({
     }
   }, [])
 
+  const scrollToSectionOnHome = (sectionId) => {
+    if (currentView !== 'home' && onGoHome) {
+      onGoHome()
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      }, 150)
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   const handleLinkClick = (link, e) => {
     const label = link.label?.toLowerCase() || ''
 
@@ -56,15 +67,19 @@ export default function Navbar({
       return
     }
 
-    if (label.includes('sales partners') || label.includes('agents')) {
+    if (label.includes('buyer guide')) {
+      e.preventDefault()
+      e.stopPropagation()
       setMobileOpen(false)
-      if (currentView !== 'home' && onGoHome) {
-        e.preventDefault()
-        onGoHome()
-        setTimeout(() => {
-          document.getElementById('agents')?.scrollIntoView({ behavior: 'smooth' })
-        }, 150)
-      }
+      scrollToSectionOnHome('buyer-guide')
+      return
+    }
+
+    if (label.includes('sales partners') || label.includes('agents')) {
+      e.preventDefault()
+      e.stopPropagation()
+      setMobileOpen(false)
+      scrollToSectionOnHome('agents')
     }
   }
 
@@ -90,9 +105,9 @@ export default function Navbar({
 
         {/* LOGO */}
         <a
-          href="#home"
+          href="/"
           onClick={handleLogoClick}
-          className="font-display font-extrabold text-xl cursor-pointer"
+          className="font-display font-extrabold text-xl cursor-pointer whitespace-nowrap shrink-0"
         >
           <span className={isWhiteNav ? 'text-ink' : 'text-white'}>
             Global
@@ -103,13 +118,13 @@ export default function Navbar({
         </a>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={(e) => handleLinkClick(link, e)}
-              className={`font-display text-sm font-semibold tracking-wide transition cursor-pointer ${
+              className={`font-display text-sm font-semibold tracking-wide transition cursor-pointer whitespace-nowrap shrink-0 ${
                 isWhiteNav
                   ? 'text-ink hover:text-brand-500'
                   : 'text-white hover:text-brand-100'

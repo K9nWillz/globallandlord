@@ -13,17 +13,20 @@ export default function PrivacyPolicyPage({
       <header className="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-xs">
         <div className="container-app h-20 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <button
-              type="button"
-              onClick={onGoHome}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault()
+                onGoHome()
+              }}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-700 hover:text-brand-500 bg-gray-100 hover:bg-gray-200 px-3.5 py-2 rounded-lg transition cursor-pointer"
             >
               <span>←</span>
               <span>Back to Home</span>
-            </button>
+            </a>
 
             <a
-              href="#home"
+              href="/"
               onClick={(e) => {
                 e.preventDefault()
                 onGoHome()
@@ -35,13 +38,16 @@ export default function PrivacyPolicyPage({
           </div>
 
           <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={onOpenAllLands}
-              className="hidden sm:inline-block text-xs font-semibold text-gray-700 hover:text-brand-500 px-3 py-2"
+            <a
+              href="/lands"
+              onClick={(e) => {
+                e.preventDefault()
+                onOpenAllLands()
+              }}
+              className="hidden sm:inline-block text-xs font-semibold text-gray-700 hover:text-brand-500 px-3 py-2 cursor-pointer"
             >
               All Lands
-            </button>
+            </a>
             <button
               type="button"
               onClick={onOpenContact}

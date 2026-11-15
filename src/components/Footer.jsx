@@ -78,10 +78,22 @@ export default function Footer({
     }
   }
 
+  const handleSectionScroll = (e, sectionId) => {
+    e.preventDefault()
+    if (onGoHome) {
+      onGoHome()
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      }, 120)
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <footer id="contact" className="bg-ink text-white/70 relative">
       {toast && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-sm font-display font-semibold px-5 py-2.5 rounded-md shadow-lg z-50 animate-bounce">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-sm font-display font-semibold px-5 py-2.5 rounded-md shadow-lg z-50">
           {toast}
         </div>
       )}
@@ -89,20 +101,20 @@ export default function Footer({
       <div className="container-app py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
         <div>
           <a 
-            href="#home" 
+            href="/" 
             onClick={handleHomeClick}
             className="font-display font-extrabold text-xl text-white inline-block"
           >
             Global<span className="text-brand-500">Landlord</span>
           </a>
           <p className="mt-4 text-sm leading-relaxed">
-            Helping Young Africans Own Real Estate Assets Across Nigeria.
+            Helping Young Africans &amp; Diaspora Investors Own Verified C of O Real Estate Assets Across Ebonyi State &amp; Nigeria.
           </p>
-          <ul className="mt-6 space-y-2 text-sm">
-            <li>25 Nsugbe off Water Works Street</li>
-            <li>+234 901 507 5960</li>
-            <li>support@globallandlord.com</li>
-          </ul>
+          <address className="not-italic mt-6 space-y-2 text-sm">
+            <p>25 Nsugbe off Water Works Street, Abakaliki, Ebonyi State</p>
+            <p><a href="tel:+2349015075960" className="hover:text-white transition">+234 901 507 5960</a></p>
+            <p><a href="mailto:support@globallandlord.com" className="hover:text-white transition">support@globallandlord.com</a></p>
+          </address>
         </div>
 
         <div>
@@ -110,7 +122,7 @@ export default function Footer({
           <ul className="space-y-2 text-sm">
             <li>
               <a 
-                href="#home" 
+                href="/" 
                 onClick={handleHomeClick}
                 className="hover:text-white transition cursor-pointer"
               >
@@ -119,27 +131,38 @@ export default function Footer({
             </li>
             <li>
               <a 
-                href="#all-lands" 
+                href="/lands" 
                 onClick={handleListingsClick}
                 className="hover:text-white transition cursor-pointer"
               >
-                All Lands & Properties
+                All Lands &amp; Properties
               </a>
             </li>
             <li>
               <a 
-                href="#agents" 
-                onClick={(e) => {
-                  if (onGoHome) {
-                    onGoHome()
-                    setTimeout(() => {
-                      document.getElementById('agents')?.scrollIntoView({ behavior: 'smooth' })
-                    }, 100)
-                  }
-                }}
+                href="/#buyer-guide" 
+                onClick={(e) => handleSectionScroll(e, 'buyer-guide')}
                 className="hover:text-white transition cursor-pointer"
               >
-                Sales partners
+                Ebonyi C of O Buyer Guide
+              </a>
+            </li>
+            <li>
+              <a 
+                href="/#faq" 
+                onClick={(e) => handleSectionScroll(e, 'faq')}
+                className="hover:text-white transition cursor-pointer"
+              >
+                Land Verification FAQs
+              </a>
+            </li>
+            <li>
+              <a 
+                href="/#agents" 
+                onClick={(e) => handleSectionScroll(e, 'agents')}
+                className="hover:text-white transition cursor-pointer"
+              >
+                Sales Partners
               </a>
             </li>
             <li>
@@ -155,7 +178,7 @@ export default function Footer({
         </div>
 
         <div>
-          <h3 className="text-white font-display font-bold mb-4">Company</h3>
+          <h3 className="text-white font-display font-bold mb-4">Company &amp; Legal</h3>
           <ul className="space-y-2 text-sm">
             <li>
               <a 
@@ -164,12 +187,12 @@ export default function Footer({
                 rel="noreferrer"
                 className="hover:text-white transition"
               >
-                Blog
+                Real Estate Blog
               </a>
             </li>
             <li>
               <a 
-                href="#terms" 
+                href="/terms" 
                 onClick={handleTermsClick}
                 className="hover:text-white transition cursor-pointer"
               >
@@ -178,7 +201,7 @@ export default function Footer({
             </li>
             <li>
               <a 
-                href="#privacy" 
+                href="/privacy" 
                 onClick={handlePrivacyClick}
                 className="hover:text-white transition cursor-pointer"
               >
@@ -190,13 +213,14 @@ export default function Footer({
 
         <div>
           <h3 className="text-white font-display font-bold mb-4">Newsletter</h3>
-          <p className="text-sm mb-4">Get the latest listings and offers in your inbox.</p>
+          <p className="text-sm mb-4">Get the latest verified Ebonyi land listings and diaspora offers in your inbox.</p>
           <form className="flex" onSubmit={handleSubscribe}>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
+              aria-label="Email address for newsletter"
               className="min-w-0 flex-1 rounded-l-md px-4 py-2.5 text-sm text-ink focus:outline-none"
               required
             />
