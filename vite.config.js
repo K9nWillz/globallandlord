@@ -4,7 +4,7 @@ import { vitePrerenderPlugin } from 'vite-prerender-plugin'
 import { properties } from './src/data/listings.js'
 
 const propertyPrerenderRoutes = properties.map(
-  (property) => `/lands/${property.slug}/`
+  (property) => `/lands/${property.slug}`
 )
 
 export default defineConfig({
@@ -13,9 +13,9 @@ export default defineConfig({
     vitePrerenderPlugin({
       renderTarget: '#root',
       additionalPrerenderRoutes: [
-        '/lands/',
-        '/terms/',
-        '/privacy/',
+        '/lands',
+        '/terms',
+        '/privacy',
         ...propertyPrerenderRoutes,
       ],
     }),

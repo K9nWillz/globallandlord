@@ -5,7 +5,6 @@ import { properties } from './data/listings.js'
 import {
   getViewFromLocation,
   getPropertyFromUrl,
-  getPropertyUrlPath,
   getRouteSeoMeta,
 } from './utils/seo.js'
 
@@ -15,7 +14,7 @@ export function prerender(data = {}) {
   const matchedProperty = getPropertyFromUrl(url, '', '')
   const meta = getRouteSeoMeta(view, matchedProperty)
 
-  const propertyLinks = properties.map((p) => getPropertyUrlPath(p))
+  const propertyLinks = properties.map((p) => `/lands/${p.slug}`)
 
   return {
     html: renderToString(
@@ -23,7 +22,7 @@ export function prerender(data = {}) {
         <App initialUrl={url} />
       </React.StrictMode>
     ),
-    links: new Set(['/', '/lands/', '/terms/', '/privacy/', ...propertyLinks]),
+    links: new Set(['/', '/lands', '/terms', '/privacy', ...propertyLinks]),
     head: {
       lang: 'en',
       title: meta.title,
