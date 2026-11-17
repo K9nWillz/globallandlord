@@ -91,7 +91,7 @@ export default function Footer({
   }
 
   return (
-    <footer id="contact" className="bg-ink text-white/70 relative">
+    <footer id="contact" className="bg-ink text-white/80 relative">
       {toast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-sm font-display font-semibold px-5 py-2.5 rounded-md shadow-lg z-50">
           {toast}
@@ -105,7 +105,7 @@ export default function Footer({
             onClick={handleHomeClick}
             className="font-display font-extrabold text-xl text-white inline-block"
           >
-            Global<span className="text-brand-500">Landlord</span>
+            Global<span className="text-brand-400">Landlord</span>
           </a>
           <p className="mt-4 text-sm leading-relaxed">
             Helping Young Africans &amp; Diaspora Investors Own Verified C of O Real Estate Assets Across Ebonyi State &amp; Nigeria.

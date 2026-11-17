@@ -77,7 +77,7 @@ export default function SeoFaqSection({ onOpenContact }) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="text-gray-400 font-normal text-xl leading-none shrink-0 mt-0.5 select-none"
+                      className="text-gray-600 font-normal text-xl leading-none shrink-0 mt-0.5 select-none"
                     >
                       {isOpen ? '−' : '+'}
                     </span>
@@ -97,7 +97,7 @@ export default function SeoFaqSection({ onOpenContact }) {
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gray-50 rounded-xl p-5 border border-gray-100">
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-gray-700">
             Have a specific question about C of O charting, survey beacons, or diaspora power of attorney?
           </p>
           <div className="flex items-center gap-3 shrink-0">
@@ -105,7 +105,7 @@ export default function SeoFaqSection({ onOpenContact }) {
               href="https://wa.me/2349015075960?text=Hello%20Christian%2C%20I%20have%20a%20question%20about%20buying%20verified%20land%20in%20Abakaliki%2C%20Ebonyi%20State."
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-display font-semibold text-xs rounded-lg transition whitespace-nowrap"
+              className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-display font-semibold text-xs rounded-lg transition whitespace-nowrap"
             >
               Ask on WhatsApp
             </a>

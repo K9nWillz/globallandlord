@@ -112,7 +112,7 @@ export default function Navbar({
           <span className={isWhiteNav ? 'text-ink' : 'text-white'}>
             Global
           </span>
-          <span className="text-brand-500">
+          <span className={isWhiteNav ? 'text-brand-500' : 'text-brand-400'}>
             Landlord
           </span>
         </a>

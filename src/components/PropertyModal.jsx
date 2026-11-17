@@ -90,11 +90,22 @@ export default function PropertyModal({
 
         {/* Modal Hero Image & Price Badge */}
         <div className="relative rounded-2xl overflow-hidden aspect-[16/9] bg-gray-100 mb-6">
-          <img 
-            src={property.img} 
-            alt={property.title} 
-            className="w-full h-full object-cover"
-          />
+          <picture>
+            {property.img && (
+              <source
+                type="image/webp"
+                srcSet={`${property.img.replace(/\.(jpe?g|png|webp)$/i, '')}-640.webp 640w, ${property.img.replace(/\.(jpe?g|png|webp)$/i, '')}.webp 1024w`}
+                sizes="(max-width: 640px) 92vw, 640px"
+              />
+            )}
+            <img 
+              src={property.img} 
+              alt={property.title} 
+              width={1024}
+              height={576}
+              className="w-full h-full object-cover"
+            />
+          </picture>
           <div className="absolute bottom-3 left-3 bg-brand-500 text-white font-black px-4 py-1.5 rounded-lg text-sm shadow-md">
             {property.price}
           </div>
@@ -106,7 +117,7 @@ export default function PropertyModal({
             Verified Land Listing
           </span>
           <h3 className="text-2xl font-black text-gray-900 mt-2">{property.title}</h3>
-          <p className="text-sm text-gray-500 mt-1 flex items-center gap-1">
+          <p className="text-sm text-gray-600 mt-1 flex items-center gap-1">
             📍 {property.address || 'Abakaliki, Ebonyi State'}
           </p>
         </div>
@@ -115,19 +126,19 @@ export default function PropertyModal({
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6 text-xs text-gray-700 font-semibold">
           {property.plots && (
             <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-              <span className="block text-gray-400 font-normal">Plot Count</span>
+              <span className="block text-gray-600 font-normal">Plot Count</span>
               <span className="text-sm font-bold text-gray-900">{property.plots} Plots</span>
             </div>
           )}
           {property.area && (
             <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-              <span className="block text-gray-400 font-normal">Total Area</span>
+              <span className="block text-gray-600 font-normal">Total Area</span>
               <span className="text-sm font-bold text-gray-900">{property.area}</span>
             </div>
           )}
           <div className="bg-gray-50 p-3 rounded-xl border border-gray-100">
-            <span className="block text-gray-400 font-normal">Status</span>
-            <span className="text-sm font-bold text-emerald-600 capitalize">{property.tag || 'Available'}</span>
+            <span className="block text-gray-600 font-normal">Status</span>
+            <span className="text-sm font-bold text-emerald-700 capitalize">{property.tag || 'Available'}</span>
           </div>
         </div>
 
@@ -186,7 +197,7 @@ export default function PropertyModal({
               href={`https://wa.me/2349015075960?text=${whatsappMessage}`}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 sm:flex-initial px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md text-center transition active:scale-95"
+              className="flex-1 sm:flex-initial px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-md text-center transition active:scale-95"
             >
               Chat on WhatsApp
             </a>

@@ -30,7 +30,7 @@ export default function FeaturedProperties({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {homeProperties.map((property) => (
+          {homeProperties.map((property, index) => (
             <PropertyCard 
               key={property.id} 
               property={property}
@@ -38,6 +38,7 @@ export default function FeaturedProperties({
               isFavorite={favorites.has(property.id)}
               onToggleFavorite={onToggleFavorite}
               onShare={onShare}
+              priority={index < 2}
             />
           ))}
         </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { Suspense, lazy, useEffect, useState, useCallback } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import FeaturedProperties from './components/FeaturedProperties'
@@ -9,12 +9,13 @@ import SeoFaqSection from './components/SeoFaqSection'
 import Agents from './components/Agents'
 import Testimonials from './components/Testimonials'
 import Footer from './components/Footer'
-import LoginModal from './components/LoginModal'
 import PropertyModal from './components/PropertyModal'
-import ContactModal from './components/ContactModal'
 import AllLandsPage from './components/AllLandsPage'
 import TermsOfServicePage from './components/TermsOfServicePage'
 import PrivacyPolicyPage from './components/PrivacyPolicyPage'
+
+const LoginModal = lazy(() => import('./components/LoginModal'))
+const ContactModal = lazy(() => import('./components/ContactModal'))
 import { properties } from './data/listings'
 import {
   getViewFromLocation,
@@ -321,10 +322,11 @@ export default function App({ initialUrl } = {}) {
       )}
 
       {/* ==================== LOGIN MODAL ==================== */}
-      <LoginModal
-        open={loginOpen}
-        onClose={closeLogin}
-      />
+      {loginOpen && (
+        <Suspense fallback={null}>
+          <LoginModal open={loginOpen} onClose={closeLogin} />
+        </Suspense>
+      )}
 
       {/* ==================== PROPERTY MODAL ==================== */}
       <PropertyModal
@@ -337,10 +339,11 @@ export default function App({ initialUrl } = {}) {
       />
 
       {/* ==================== CONTACT MODAL ==================== */}
-      <ContactModal
-        open={contactOpen}
-        onClose={closeContact}
-      />
+      {contactOpen && (
+        <Suspense fallback={null}>
+          <ContactModal open={contactOpen} onClose={closeContact} />
+        </Suspense>
+      )}
 
     </div>
   )

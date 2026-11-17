@@ -40,7 +40,7 @@ export default function Testimonials() {
               {getInitials(t.name)}
             </div>
             <h3 className="font-display font-bold text-base text-gray-900">{t.name}</h3>
-            <p className="text-sm text-gray-500">{t.city}</p>
+            <p className="text-sm text-gray-600">{t.city}</p>
           </div>
 
           <div className="flex justify-center gap-3 mt-8">

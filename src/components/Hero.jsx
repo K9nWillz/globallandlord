@@ -8,20 +8,38 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex items-center min-h-[720px] pt-20 bg-cover bg-center"
-      style={{
-        backgroundImage:
-          "linear-gradient(180deg, rgba(10,10,12,0.55), rgba(10,10,12,0.75)), url(/Assets/BG.jpg)",
-      }}
+      className="relative flex items-center min-h-[720px] pt-20 bg-ink overflow-hidden"
     >
-      <div className="container-app w-full py-20">
+      <picture>
+        <source
+          type="image/webp"
+          srcSet="/Assets/BG-768.webp 768w, /Assets/BG.webp 1376w"
+          sizes="100vw"
+        />
+        <img
+          src="/Assets/BG.jpg"
+          alt=""
+          aria-hidden="true"
+          width={1376}
+          height={768}
+          loading="eager"
+          decoding="sync"
+          fetchpriority="high"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+      </picture>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/55 to-[#0a0a0c]/75"
+      />
+      <div className="container-app w-full py-20 relative z-10">
         <div className="max-w-2xl">
           <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight">
             Find The Perfect
             <br />
-            <span className="text-brand-500">{words[3]}</span>
+            <span className="text-brand-400">{words[3]}</span>
           </h1>
-          <p className="mt-4 text-white/80 text-lg">
+          <p className="mt-4 text-white/90 text-lg">
             We have wonderful assets waiting for you.
           </p>
         </div>

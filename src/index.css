@@ -34,11 +34,11 @@ h4 {
 }
 
 .section-title p {
-  @apply mt-3 text-gray-500;
+  @apply mt-3 text-gray-600;
 }
 
 .btn-brand-sec {
-  @apply inline-flex items-center justify-center rounded-md bg-amber-500 px-6 py-3 font-display font-semibold text-white transition hover:bg-amber-600;
+  @apply inline-flex items-center justify-center rounded-md bg-amber-700 px-6 py-3 font-display font-semibold text-white transition hover:bg-amber-800;
 }
 
 .btn-brand {

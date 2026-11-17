@@ -26,11 +26,22 @@ export default function Agents() {
             >
               {/* Image Container with Hover Controls */}
               <div className="relative rounded-xl overflow-hidden aspect-[4/5] bg-gray-100">
-                <img
-                  src={agent.img}
-                  alt={agent.name}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet="/Assets/CEO_image-480.webp 480w, /Assets/CEO_image.webp 715w"
+                    sizes="(max-width: 640px) 90vw, 550px"
+                  />
+                  <img
+                    src={agent.img}
+                    alt={agent.name}
+                    width={715}
+                    height={894}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </picture>
                 
                 {/* Hover Overlay */}
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
@@ -42,23 +53,23 @@ export default function Agents() {
                       href={agent.facebook || "#"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="Facebook"
+                      aria-label={`${agent.name} on Facebook`}
                       className="h-8 w-8 rounded-full bg-white/95 hover:bg-white text-gray-800 flex items-center justify-center shadow transition-transform hover:scale-110 active:scale-95"
                     >
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                       </svg>
                     </a>
 
-                    {/* Twitter / X */}
+                    {/* TikTok */}
                     <a
                       href={agent.twitter || "#"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="Twitter"
+                      aria-label={`${agent.name} on TikTok`}
                       className="h-8 w-8 rounded-full bg-white/95 hover:bg-white text-gray-800 flex items-center justify-center shadow transition-transform hover:scale-110 active:scale-95"
                     >
-                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                       </svg>
                     </a>
@@ -68,10 +79,10 @@ export default function Agents() {
                       href={agent.linkedin || "#"}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label="LinkedIn"
+                      aria-label={`${agent.name} on LinkedIn`}
                       className="h-8 w-8 rounded-full bg-white/95 hover:bg-white text-gray-800 flex items-center justify-center shadow transition-transform hover:scale-110 active:scale-95"
                     >
-                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                       </svg>
                     </a>
@@ -114,19 +125,29 @@ export default function Agents() {
             {/* Close Button */}
             <button 
               type="button"
+              aria-label="Close agent profile modal"
               onClick={() => setSelectedAgent(null)}
-              className="absolute top-5 right-5 text-gray-400 hover:text-gray-900 h-9 w-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition cursor-pointer"
+              className="absolute top-5 right-5 text-gray-600 hover:text-gray-900 h-9 w-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition cursor-pointer"
             >
               ✕
             </button>
 
             {/* Modal Header / Identity */}
             <div className="flex flex-col sm:flex-row gap-6 items-center sm:items-start text-center sm:text-left pb-6 border-b border-gray-100">
-              <img 
-                src={selectedAgent.img} 
-                alt={selectedAgent.name} 
-                className="w-32 h-36 rounded-2xl object-cover shadow-md shrink-0 border border-gray-100"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet="/Assets/CEO_image-480.webp 480w, /Assets/CEO_image.webp 715w"
+                  sizes="128px"
+                />
+                <img 
+                  src={selectedAgent.img} 
+                  alt={selectedAgent.name} 
+                  width={128}
+                  height={144}
+                  className="w-32 h-36 rounded-2xl object-cover shadow-md shrink-0 border border-gray-100"
+                />
+              </picture>
               <div className="flex-1">
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
                   <span className="text-[11px] uppercase font-bold tracking-wider text-brand-600 bg-brand-50 px-2.5 py-0.5 rounded-full">
@@ -140,7 +161,7 @@ export default function Agents() {
                 <p className="text-sm font-medium text-gray-600 mt-0.5">{selectedAgent.role}</p>
 
                 {/* Quick Credentials / Badges */}
-                <div className="mt-3 flex flex-wrap gap-2 text-xs text-gray-500">
+                <div className="mt-3 flex flex-wrap gap-2 text-xs text-gray-600">
                   <span className="bg-gray-100 px-2.5 py-1 rounded-md">📍 Ebonyi State, Nigeria</span>
                   <span className="bg-gray-100 px-2.5 py-1 rounded-md">🎓 ERA & ARA Alum</span>
                   <span className="bg-gray-100 px-2.5 py-1 rounded-md">🎙️ "Let's Talk Real Estate" Host</span>
@@ -208,18 +229,18 @@ function agentSocials(agent) {
   return (
     <div className="flex gap-2">
       {agent.facebook && (
-        <a href={agent.facebook} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-600 transition">
-          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        <a href={agent.facebook} target="_blank" rel="noreferrer" aria-label={`${agent.name} Facebook profile`} className="text-gray-600 hover:text-blue-600 transition">
+          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         </a>
       )}
       {agent.twitter && (
-        <a href={agent.twitter} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-black transition">
-          <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+        <a href={agent.twitter} target="_blank" rel="noreferrer" aria-label={`${agent.name} TikTok profile`} className="text-gray-600 hover:text-black transition">
+          <svg className="w-4.5 h-4.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
         </a>
       )}
       {agent.linkedin && (
-        <a href={agent.linkedin} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-700 transition">
-          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        <a href={agent.linkedin} target="_blank" rel="noreferrer" aria-label={`${agent.name} LinkedIn profile`} className="text-gray-600 hover:text-blue-700 transition">
+          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
         </a>
       )}
     </div>

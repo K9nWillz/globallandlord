@@ -1,0 +1,26 @@
+# GlobalLandlord
+
+> Verified C of O land and commercial real estate consultancy in Abakaliki and Ebonyi State, Nigeria. Founded by Christian Onuoha, GlobalLandlord provides 100% dispute-free, Ministry of Lands verifiable land portfolios with instant physical beacon allocation for local buyers and Nigerians in the diaspora.
+
+## Core Pages
+
+- [Home](https://thegloballandlord.com/): Overview of verified C of O estates in Abakaliki and Ebonyi State, buyer protocol, and consultation options.
+- [All Verified Land Listings](https://thegloballandlord.com/lands/): Filterable and sortable catalog of available land estates across Ebonyi State with upcoming corridors in Enugu, Abuja, Abia, and Anambra.
+- [Terms of Service](https://thegloballandlord.com/terms/): Land acquisition protocol, corporate payment rules, C of O verification terms, and physical beacon allocation terms.
+- [Privacy Policy](https://thegloballandlord.com/privacy/): Nigeria Data Protection Act (NDPA) compliance, client KYC data handling, and inquiry confidentiality.
+- [XML Sitemap](https://thegloballandlord.com/sitemap.xml): Machine-readable sitemap of all public pages and individual land portfolio URLs.
+
+## Verified Ebonyi Land Estates
+
+- [Noble Estate (GRA), Abakaliki](https://thegloballandlord.com/lands/noble-estate-gra/): ₦25,000,000 per plot · 14 plots (70,000 sq ft) · Off Ezza Road, GRA near Presco Junction · Certificate of Occupancy (C of O).
+- [International Market Property, Abakaliki](https://thegloballandlord.com/lands/international-market-property/): ₦110,000,000 · 2 commercial plots (10,000 sq ft) · Azuiyi Udene / Margaret Umahi International Market Corridor · Certificate of Occupancy (C of O).
+- [Flourish Garden Estate, Ntezi](https://thegloballandlord.com/lands/flourish-garden-estate/): ₦2,500,000 per plot · 50 plots (82,500 sq ft) · Ntezi along Enugu-Abakaliki Expressway · Registered Survey & Approved Layout (C of O).
+- [CrestMark City Estate (Phase 1), Abakaliki](https://thegloballandlord.com/lands/crestmark-city-estate-phase-1/): ₦9,500,000 per plot · 35 plots (82,500 sq ft) · Centenary City Corridor · Certificate of Occupancy (C of O).
+- [CrestMark City Estate (Phase 2), Abakaliki](https://thegloballandlord.com/lands/crestmark-city-estate-phase-2/): ₦7,000,000 per plot · 40 plots (82,500 sq ft) · Centenary City Corridor · Certificate of Occupancy (C of O).
+
+## Contact & Corporate Office
+
+- Corporate Office: 25 Nsugbe off Water Works Street, Abakaliki, Ebonyi State, Nigeria (480211)
+- Phone / WhatsApp: [+234 901 507 5960](tel:+2349015075960)
+- Email: [support@globallandlord.com](mailto:support@globallandlord.com)
+- Principal Consultant: Christian Onuoha

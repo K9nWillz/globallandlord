@@ -186,7 +186,7 @@ export default function AllLandsPage({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-                All Land <span className="text-brand-500">Listings</span>
+                All Land <span className="text-brand-400">Listings</span>
               </h1>
               <p className="mt-3 text-gray-300 text-sm md:text-base max-w-2xl leading-relaxed">
                 Filter and sort verified estate layouts and commercial plots across Abakaliki and Ebonyi State with verified C of O and Registered Survey titles.
@@ -219,7 +219,7 @@ export default function AllLandsPage({
                 className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
               />
               <svg
-                className="w-4 h-4 text-gray-400 absolute left-3.5 top-3.5"
+                className="w-4 h-4 text-gray-600 absolute left-3.5 top-3.5"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -235,7 +235,7 @@ export default function AllLandsPage({
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-3 text-gray-400 hover:text-gray-600 text-xs bg-gray-200 rounded-full h-5 w-5 flex items-center justify-center cursor-pointer"
+                  className="absolute right-3 top-3 text-gray-700 hover:text-gray-900 text-xs bg-gray-200 rounded-full h-5 w-5 flex items-center justify-center cursor-pointer"
                 >
                   ✕
                 </button>
@@ -277,7 +277,7 @@ export default function AllLandsPage({
           {/* Row 2: State Filter Pills */}
           <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mr-1">
+              <span className="text-xs font-bold text-gray-600 uppercase tracking-wider mr-1">
                 State:
               </span>
               {filterStates.map((st) => {
@@ -340,7 +340,7 @@ export default function AllLandsPage({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="text-xs text-gray-500 hover:text-gray-900 px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded-md transition cursor-pointer"
+                className="text-xs text-gray-700 hover:text-gray-900 px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded-md transition cursor-pointer"
               >
                 Clear all filters
               </button>
@@ -373,7 +373,7 @@ export default function AllLandsPage({
             <h3 className="font-display font-extrabold text-xl text-gray-900 mb-2">
               No lands currently listed in {selectedState}
             </h3>
-            <p className="text-sm text-gray-500 mb-6 leading-relaxed">
+            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
               We are currently conducting due diligence and boundary layout surveys in {selectedState}. Verified estate portfolios will be added here soon. Contact our consultant for early access or upcoming allocations.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -401,7 +401,7 @@ export default function AllLandsPage({
             <h3 className="font-display font-extrabold text-xl text-gray-900 mb-2">
               No matching properties found
             </h3>
-            <p className="text-sm text-gray-500 mb-6 leading-relaxed">
+            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
               We couldn't find any land listings that match your current filter criteria. Try adjusting your search keyword or price range.
             </p>
             <button

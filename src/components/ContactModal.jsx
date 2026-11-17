@@ -70,10 +70,10 @@ export default function ContactModal({ open, onClose }) {
           </button>
 
           <p className="font-display font-extrabold text-2xl">
-            Global<span className="text-brand-500">Landlord</span>
+            Global<span className="text-brand-400">Landlord</span>
           </p>
 
-          <p className="text-sm text-white/60 mt-1">
+          <p className="text-sm text-white/80 mt-1">
             Let's talk about your next plot.
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function ContactModal({ open, onClose }) {
             </span>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-ink/40 font-display font-semibold">
+              <p className="text-xs uppercase tracking-wide text-ink/70 font-display font-semibold">
                 Office
               </p>
 
@@ -105,7 +105,7 @@ export default function ContactModal({ open, onClose }) {
             </span>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-ink/40 font-display font-semibold">
+              <p className="text-xs uppercase tracking-wide text-ink/70 font-display font-semibold">
                 Phone
               </p>
 
@@ -125,7 +125,7 @@ export default function ContactModal({ open, onClose }) {
             </span>
 
             <div>
-              <p className="text-xs uppercase tracking-wide text-ink/40 font-display font-semibold">
+              <p className="text-xs uppercase tracking-wide text-ink/70 font-display font-semibold">
                 Email
               </p>
 
@@ -140,7 +140,7 @@ export default function ContactModal({ open, onClose }) {
 
           {/* Socials */}
           <div className="pt-2 border-t border-ink/10">
-            <p className="text-xs uppercase tracking-wide text-ink/40 font-display font-semibold mb-3">
+            <p className="text-xs uppercase tracking-wide text-ink/70 font-display font-semibold mb-3">
               Follow Us
             </p>
 

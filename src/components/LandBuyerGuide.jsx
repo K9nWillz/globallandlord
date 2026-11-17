@@ -36,7 +36,7 @@ export default function LandBuyerGuide({ onViewAllLands, onOpenContact }) {
                   <span className="font-display font-extrabold text-2xl text-brand-500 tabular-nums">
                     {item.step}.
                   </span>
-                  <span className="text-xs text-gray-500 font-medium text-right">
+                  <span className="text-xs text-gray-600 font-medium text-right">
                     {item.subtitle}
                   </span>
                 </div>

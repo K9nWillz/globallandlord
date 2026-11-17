@@ -22,7 +22,7 @@ export default function DiscoverProperties({
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
               <span className="text-brand-500">Discover</span> Popular Properties
             </h2>
-            <p className="mt-3 text-gray-500">We provide full service at every step.</p>
+            <p className="mt-3 text-gray-600">We provide full service at every step.</p>
           </div>
           <div className="hidden sm:flex gap-2">
             <button
