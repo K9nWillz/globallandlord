@@ -95,6 +95,7 @@ test('copy complies with no-drone policy and updated How to Buy Verified Land se
   const termsSrc = fs.readFileSync(path.resolve('src/components/TermsOfServicePage.jsx'), 'utf8')
   const privacySrc = fs.readFileSync(path.resolve('src/components/PrivacyPolicyPage.jsx'), 'utf8')
   const seoSrc = fs.readFileSync(path.resolve('src/utils/seo.js'), 'utf8')
+  const faqSrc = fs.readFileSync(path.resolve('src/components/SeoFaqSection.jsx'), 'utf8')
   const llmsSrc = fs.readFileSync(path.resolve('public/llms.txt'), 'utf8')
   const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf8')
 
@@ -105,5 +106,7 @@ test('copy complies with no-drone policy and updated How to Buy Verified Land se
 
   assert.equal(/Ebonyi State &(?:amp;)? Diaspora Acquisition Protocol/.test(guideSrc), false)
   assert.match(guideSrc, /How to Buy[\s\S]*Verified Land/)
+  assert.equal(/Ebonyi Land[\s\S]*C of O Verification FAQs/.test(faqSrc), false)
+  assert.match(faqSrc, /Got[\s\S]*Questions\?/)
 })
 

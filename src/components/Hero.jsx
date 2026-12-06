@@ -38,14 +38,14 @@ export default function Hero({ onOpenAllLands, onOpenContact }) {
         className="absolute inset-0 bg-[radial-gradient(ellipse_38%_22%_at_12%_7%,rgba(18,22,16,0.36)_0%,rgba(18,22,16,0)_100%)]"
       />
 
-      {/* Atmospheric contrast scrim concentrated behind lower-center headline and buttons while keeping upper sky bright */}
+      {/* Atmospheric contrast scrim concentrated behind lower-center headline and subtitle while letting palm glow show through glass CTA */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_88%_60%_at_50%_76%,rgba(14,17,12,0.74)_0%,rgba(14,17,12,0.34)_56%,rgba(14,17,12,0)_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_86%_56%_at_50%_72%,rgba(14,17,12,0.68)_0%,rgba(14,17,12,0.30)_54%,rgba(14,17,12,0)_100%)]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1/2 sm:h-2/5 bg-gradient-to-t from-[#121510]/72 via-[#121510]/32 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-1/2 sm:h-2/5 bg-gradient-to-t from-[#121510]/58 via-[#121510]/24 to-transparent"
       />
 
       <div className="container-app w-full relative z-10 pb-14 sm:pb-16 lg:pb-20 pt-28 flex flex-col items-center text-center">
@@ -71,7 +71,7 @@ export default function Hero({ onOpenAllLands, onOpenContact }) {
           <button
             type="button"
             onClick={() => onOpenContact?.()}
-            className="w-full max-w-[240px] sm:w-auto inline-flex items-center justify-center rounded-full bg-[rgba(32,36,28,0.72)] hover:bg-[rgba(22,25,20,0.88)] backdrop-blur-md border border-white/35 text-[#F6F5F0] font-body font-medium text-sm sm:text-[15px] px-7 py-3.5 shadow-[0_6px_24px_rgba(0,0,0,0.2)] transition whitespace-nowrap shrink-0 cursor-pointer"
+            className="w-full max-w-[240px] sm:w-auto inline-flex items-center justify-center rounded-full bg-[rgba(32,36,28,0.38)] hover:bg-[rgba(24,28,20,0.56)] backdrop-blur-md backdrop-saturate-150 border border-white/35 text-[#F6F5F0] font-body font-medium text-sm sm:text-[15px] px-7 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.22)] [text-shadow:0_1px_4px_rgba(0,0,0,0.35)] transition whitespace-nowrap shrink-0 cursor-pointer"
           >
             Book a Site Walk
           </button>

@@ -39,7 +39,7 @@ export default function SeoFaqSection({ onOpenContact }) {
             Frequently Asked Questions
           </p>
           <h2 id="faq-section-heading" className="text-balance">
-            <span>Ebonyi Land</span> &amp; C of O Verification FAQs
+            <span>Got</span> Questions?
           </h2>
           <p className="max-w-2xl mx-auto">
             Direct answers on buying verified residential and commercial plots in Abakaliki, Ntezi, and Centenary City from Nigeria or the diaspora.
