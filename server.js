@@ -66,8 +66,11 @@ function sendJson(res, statusCode, payload, extraHeaders = {}) {
   const body = JSON.stringify(payload)
   res.writeHead(statusCode, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store',
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
     'X-Robots-Tag': 'noindex, nofollow',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     ...extraHeaders,
   })
   res.end(body)
@@ -261,6 +264,17 @@ function parseAuditMetrics(html, expectedCanonical, statusCode) {
 async function handleApi(req, res, urlObj, db) {
   const pathname = urlObj.pathname
 
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+      'Access-Control-Max-Age': '86400',
+    })
+    res.end()
+    return true
+  }
+
   // 1. Lightweight First-Party Tracking Beacon (POST /api/track)
   if (pathname === '/api/track' && req.method === 'POST') {
     const ua = req.headers['user-agent'] || ''
@@ -340,21 +354,33 @@ async function handleApi(req, res, urlObj, db) {
 
   // 2. Auth Status & Setup/Login
   if (pathname === '/api/admin/auth-status' && req.method === 'GET') {
-    sendJson(res, 200, getAuthStatus(db))
+    try {
+      const status = getAuthStatus(db)
+      console.log(`[auth-status] mode=${status.mode} source=${status.source} configured=${status.configured}`)
+      sendJson(res, 200, status)
+    } catch (err) {
+      console.error('[auth-status error]', err)
+      sendJson(res, 500, { error: 'Failed to read admin auth status', details: err.message })
+    }
     return true
   }
 
   if (pathname === '/api/admin/setup' && req.method === 'POST') {
+    const ip = getClientIp(req)
     try {
       const body = await readJsonBody(req)
-      const result = claimFirstRunPassword(db, body.password)
+      console.log(`[admin setup attempt] ip=${ip}`)
+      const result = claimFirstRunPassword(db, body?.password)
       if (!result.ok) {
+        console.warn(`[admin setup rejected] ip=${ip} status=${result.status} error=${result.error}`)
         sendJson(res, result.status, { error: result.error })
         return true
       }
+      console.log(`[admin setup success] ip=${ip}`)
       sendJson(res, 200, { token: result.token })
-    } catch {
-      sendJson(res, 400, { error: 'Invalid request body' })
+    } catch (err) {
+      console.error('[admin setup error]', err)
+      sendJson(res, 400, { error: err.message === 'PAYLOAD_TOO_LARGE' ? 'Payload too large' : 'Invalid request body' })
     }
     return true
   }
@@ -363,22 +389,44 @@ async function handleApi(req, res, urlObj, db) {
     const ip = getClientIp(req)
     const failState = loginFailures.get(ip)
     if (failState && failState.count >= 8 && Date.now() - failState.lastAt < 60_000) {
+      console.warn(`[admin login rate-limited] ip=${ip} attempts=${failState.count}`)
       sendJson(res, 429, { error: 'Too many attempts. Please wait a minute and try again.' })
       return true
     }
 
+    let body
     try {
-      const body = await readJsonBody(req)
+      body = await readJsonBody(req)
+    } catch (bodyErr) {
+      console.error(`[admin login error] ip=${ip} invalid JSON payload:`, bodyErr.message)
+      sendJson(res, 400, { error: bodyErr.message === 'PAYLOAD_TOO_LARGE' ? 'Payload too large' : 'Invalid request body. Expected JSON.' })
+      return true
+    }
+
+    const currentStatus = getAuthStatus(db)
+    console.log(`[admin login attempt] ip=${ip} mode=${currentStatus.mode} source=${currentStatus.source}`)
+
+    if (!body || typeof body.password !== 'string' || body.password.length === 0) {
+      console.warn(`[admin login rejected] ip=${ip} empty password submitted`)
+      sendJson(res, 400, { error: 'Admin password is required.' })
+      return true
+    }
+
+    try {
       const ok = verifyAdminPassword(db, body.password)
       if (!ok) {
         loginFailures.set(ip, { count: (failState?.count || 0) + 1, lastAt: Date.now() })
+        console.warn(`[admin login failed] ip=${ip} password verification failed (attempt ${(failState?.count || 0) + 1} of 8)`)
         sendJson(res, 401, { error: 'Invalid admin password.' })
         return true
       }
+
       loginFailures.delete(ip)
+      console.log(`[admin login success] ip=${ip} authenticated via ${currentStatus.source}`)
       sendJson(res, 200, { token: signAdminToken() })
-    } catch {
-      sendJson(res, 400, { error: 'Invalid request body' })
+    } catch (verifyErr) {
+      console.error(`[admin login exception] ip=${ip}:`, verifyErr)
+      sendJson(res, 500, { error: 'Internal error verifying credentials.', details: verifyErr.message })
     }
     return true
   }
@@ -683,6 +731,19 @@ async function handleApi(req, res, urlObj, db) {
 async function startServer() {
   const db = getDb()
   runMigrations(db)
+
+  const envPass = process.env.ADMIN_PASSWORD?.trim()
+  if (envPass) {
+    console.log('[server config] ADMIN_PASSWORD: Configured via environment variable.')
+  } else {
+    console.log('[server config] ADMIN_PASSWORD: Not set in environment (database first-run claim mode active).')
+  }
+
+  if (process.env.ADMIN_SESSION_SECRET?.trim()) {
+    console.log('[server config] ADMIN_SESSION_SECRET: Configured via environment variable.')
+  } else {
+    console.log('[server config] ADMIN_SESSION_SECRET: Ephemeral key generated for this process (admin sessions expire on restart).')
+  }
 
   let vite = null
   if (!IS_PROD) {

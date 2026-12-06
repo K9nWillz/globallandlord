@@ -10,7 +10,7 @@
     "db:rollback": "node db/migrate.js down",
     "generate:sitemap": "node scripts/generate-sitemap.js",
     "build": "node scripts/generate-sitemap.js && vite build && node scripts/postbuild-seo.js",
-    "lint": "node --check server.js && node --check db/migrate.js && node --check db/auth.js && node --check scripts/generate-sitemap.js && node --check scripts/postbuild-seo.js",
+    "lint": "node --check server.js && node --check db/migrate.js && node --check db/auth.js && node --check db/sqlite.js && node --check scripts/generate-sitemap.js && node --check scripts/postbuild-seo.js && node --check src/server/cfApi.js && node --check worker.js",
     "preview": "NODE_ENV=production node server.js"
   },
   "dependencies": {

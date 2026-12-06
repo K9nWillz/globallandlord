@@ -80,12 +80,36 @@ export default function AdminDashboard({ onGoHome }) {
   useEffect(() => {
     let active = true
     fetch('/api/admin/auth-status')
-      .then((r) => r.json())
-      .then((data) => {
-        if (active) setAuthStatus({ loading: false, ...data })
+      .then(async (r) => {
+        const text = await r.text()
+        let data
+        try {
+          data = text ? JSON.parse(text) : {}
+        } catch {
+          throw new Error(
+            r.status === 404 || r.status === 200
+              ? 'Admin API returned HTML instead of JSON. Ensure the server or Cloudflare API functions are deployed.'
+              : `HTTP ${r.status}: ${r.statusText || 'Non-JSON server response'}`
+          )
+        }
+        if (!r.ok) {
+          throw new Error(data.error || `HTTP ${r.status}`)
+        }
+        return data
       })
-      .catch(() => {
-        if (active) setAuthStatus({ loading: false, configured: true, mode: 'login' })
+      .then((data) => {
+        if (active) setAuthStatus({ loading: false, ...data, apiError: null })
+      })
+      .catch((err) => {
+        console.warn('[admin auth-status check]', err.message)
+        if (active) {
+          setAuthStatus({
+            loading: false,
+            configured: true,
+            mode: 'login',
+            apiError: err.message,
+          })
+        }
       })
     return () => {
       active = false
@@ -122,11 +146,20 @@ export default function AdminDashboard({ onGoHome }) {
         authFetch('/api/admin/redirects'),
       ])
 
+      const parseJsonSafe = async (resp, name) => {
+        const text = await resp.text()
+        try {
+          return text ? JSON.parse(text) : {}
+        } catch {
+          throw new Error(`${name} returned invalid response (HTTP ${resp.status})`)
+        }
+      }
+
       const [ov, seo, vit, red] = await Promise.all([
-        ovResp.json(),
-        seoResp.json(),
-        vitResp.json(),
-        redResp.json(),
+        parseJsonSafe(ovResp, 'Overview'),
+        parseJsonSafe(seoResp, 'SEO Audit'),
+        parseJsonSafe(vitResp, 'Vitals'),
+        parseJsonSafe(redResp, 'Redirects'),
       ])
 
       setOverview(ov)
@@ -134,6 +167,7 @@ export default function AdminDashboard({ onGoHome }) {
       setVitals(vit)
       setRedirectsData(red)
     } catch (err) {
+      console.error('[loadDashboardData error]', err)
       setDataError(err.message || 'Failed to load admin trackers.')
     } finally {
       setLoadingData(false)
@@ -169,17 +203,36 @@ export default function AdminDashboard({ onGoHome }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       })
-      const data = await resp.json()
-      if (!resp.ok) {
-        setAuthError(data.error || 'Authentication failed.')
+
+      const text = await resp.text()
+      let data = {}
+      try {
+        data = text ? JSON.parse(text) : {}
+      } catch {
+        console.error('[admin auth non-json response]', {
+          status: resp.status,
+          statusText: resp.statusText,
+          text: text.slice(0, 300),
+        })
+        setAuthError(
+          `Server returned HTTP ${resp.status} (${resp.statusText || 'Endpoint unavailable'}). Verify that server or API functions are running.`
+        )
         return
       }
+
+      if (!resp.ok) {
+        console.warn('[admin auth rejected]', { status: resp.status, error: data.error })
+        setAuthError(data.error || `Authentication failed (HTTP ${resp.status}).`)
+        return
+      }
+
       setToken(data.token)
       setPassword('')
       setConfirmPassword('')
-      setAuthStatus({ loading: false, configured: true, mode: 'login' })
-    } catch {
-      setAuthError('Unable to verify credentials right now.')
+      setAuthStatus((prev) => ({ ...prev, loading: false, configured: true, mode: 'login', apiError: null }))
+    } catch (err) {
+      console.error('[admin auth exception]', err)
+      setAuthError(err.message ? `Connection error: ${err.message}` : 'Unable to verify credentials right now.')
     } finally {
       setAuthSubmitting(false)
     }
@@ -193,7 +246,13 @@ export default function AdminDashboard({ onGoHome }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ source_path: sourcePath, target_path: targetPath }),
       })
-      const data = await resp.json()
+      const text = await resp.text()
+      let data = {}
+      try {
+        data = text ? JSON.parse(text) : {}
+      } catch {
+        data = { error: `Server returned HTTP ${resp.status}` }
+      }
       if (!resp.ok) {
         setRedirectMsg(data.error || 'Could not save redirect.')
         return
@@ -274,6 +333,16 @@ export default function AdminDashboard({ onGoHome }) {
               <p className="text-sm text-ink-500 py-6 text-center">Checking server configuration…</p>
             ) : (
               <form onSubmit={handleAuthSubmit} className="space-y-4">
+                {authStatus.apiError && (
+                  <div role="alert" className="text-xs font-medium text-amber-850 bg-amber-50 border border-amber-200 rounded-xl p-3 leading-relaxed">
+                    <p className="font-semibold text-amber-900 mb-0.5">Hosting &amp; Backend Notice:</p>
+                    <p className="text-amber-800">{authStatus.apiError}</p>
+                    <p className="mt-1 text-[11px] text-amber-700">
+                      If deploying to Cloudflare or Node, verify that ADMIN_PASSWORD is configured in your hosting environment variables.
+                    </p>
+                  </div>
+                )}
+
                 <div>
                   <label htmlFor="admin-password" className="block text-xs font-semibold text-ink mb-1.5">
                     {authStatus.mode === 'setup' ? 'Create Admin Password (min 8 chars)' : 'Admin Password'}
