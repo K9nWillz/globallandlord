@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { seoFaqs } from '../data/listings'
+import { trackLeadAction } from '../utils/tracker'
 
 export default function SeoFaqSection({ onOpenContact }) {
   // Keep the first two high-intent FAQs expanded by default for immediate user & crawler visibility
@@ -105,6 +106,7 @@ export default function SeoFaqSection({ onOpenContact }) {
               href="https://wa.me/2349015075960?text=Hello%20Christian%2C%20I%20have%20a%20question%20about%20buying%20verified%20land%20in%20Abakaliki%2C%20Ebonyi%20State."
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackLeadAction('whatsapp_click', null)}
               className="px-5 py-2.5 bg-forest-700 hover:bg-forest-800 text-white font-body font-semibold text-xs rounded-full transition whitespace-nowrap"
             >
               Ask on WhatsApp
@@ -112,7 +114,10 @@ export default function SeoFaqSection({ onOpenContact }) {
             {onOpenContact && (
               <button
                 type="button"
-                onClick={onOpenContact}
+                onClick={() => {
+                  trackLeadAction('advisor_modal_open', null)
+                  onOpenContact()
+                }}
                 className="px-5 py-2.5 bg-ink hover:bg-ink-700 text-white font-body font-semibold text-xs rounded-full transition cursor-pointer whitespace-nowrap"
               >
                 Contact Consultant

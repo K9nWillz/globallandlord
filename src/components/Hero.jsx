@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function Hero({ onOpenAllLands, onOpenContact }) {
+export default function Hero({ onOpenAllLands, onOpenContact, onTrackAction }) {
   const handleExploreClick = (e) => {
     if (onOpenAllLands) {
       e.preventDefault()
@@ -70,7 +70,10 @@ export default function Hero({ onOpenAllLands, onOpenContact }) {
 
           <button
             type="button"
-            onClick={() => onOpenContact?.()}
+            onClick={() => {
+              onTrackAction?.('book_walk_click')
+              onOpenContact?.()
+            }}
             className="w-full max-w-[240px] sm:w-auto inline-flex items-center justify-center rounded-full bg-[rgba(32,36,28,0.38)] hover:bg-[rgba(24,28,20,0.56)] backdrop-blur-md backdrop-saturate-150 border border-white/35 text-[#F6F5F0] font-body font-medium text-sm sm:text-[15px] px-7 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_8px_24px_rgba(0,0,0,0.22)] [text-shadow:0_1px_4px_rgba(0,0,0,0.35)] transition whitespace-nowrap shrink-0 cursor-pointer"
           >
             Book a Site Walk

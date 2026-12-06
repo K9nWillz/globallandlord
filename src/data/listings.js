@@ -367,7 +367,7 @@ export const testimonials = [
     name: 'Lisa Oguta',
     city: 'Abakaliki',
     img: '/Assets/CEO_image.jpg',
-    quote: 'They secured our plots in two weeks with clean documentation. Smooth experience end to end.',
+    quote: 'They verified and finalized our documentation in two weeks. Smooth experience end to end.',
   },
   {
     id: 2,
@@ -395,21 +395,21 @@ export const testimonials = [
     name: 'Chinedu Okonkwo',
     city: 'Abakaliki',
     img: '/Assets/CEO_image.jpg',
-    quote: 'Acquired two plots at CrestMark City Phase 1. Allocation was prompt, and deed registration was handled without any runaround.',
+    quote: 'Allocation at CrestMark City Phase 1 was prompt, and deed registration was handled without any runaround.',
   },
   {
     id: 6,
     name: 'Dr. Stella Amadi',
     city: 'Aba',
     img: '/Assets/CEO_image.jpg',
-    quote: 'Land buying is usually full of anxiety, but their video documentation and transparent title deed checks gave me total peace of mind.',
+    quote: 'Land acquisition is usually full of anxiety, but their on-site documentation and transparent title deed checks gave me total peace of mind.',
   },
   {
     id: 7,
     name: 'Emeka Nwosu',
     city: 'Enugu',
     img: '/Assets/CEO_image.jpg',
-    quote: 'Solid land banking advice. The plot I bought through them along the Centenary corridor has already appreciated significantly within eight months.',
+    quote: 'Solid land banking advice. Our asset along the Centenary corridor has already appreciated significantly within eight months.',
   },
   {
     id: 8,

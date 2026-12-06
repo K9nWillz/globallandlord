@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { properties } from '../src/data/listings.js'
 import { SITE_URL, getPropertyUrlPath } from '../src/utils/seo.js'
 
@@ -28,7 +28,7 @@ export function generateSitemapXml(customLastmod) {
       priority: '1.0',
       images: [
         {
-          loc: `${SITE_URL}/Assets/BG.jpg`,
+          loc: `${SITE_URL}/Assets/hero-estate.webp`,
           title: 'GlobalLandlord Verified C of O Land Estates in Abakaliki, Ebonyi State',
           caption: 'Verified residential and commercial land layouts in Abakaliki and Ebonyi State, Nigeria.',
         },
@@ -57,26 +57,28 @@ export function generateSitemapXml(customLastmod) {
     },
   ]
 
-  const propertyRoutes = properties.map((property) => {
-    const cleanPath = getPropertyUrlPath(property)
-    const imageUrl = property.img?.startsWith('http')
-      ? property.img
-      : `${SITE_URL}${property.img || '/Assets/BG.jpg'}`
+  const propertyRoutes = properties
+    .filter((property) => !property.draft && !property.noindex)
+    .map((property) => {
+      const cleanPath = getPropertyUrlPath(property)
+      const imageUrl = property.img?.startsWith('http')
+        ? property.img
+        : `${SITE_URL}${property.img || '/Assets/hero-estate.webp'}`
 
-    return {
-      loc: `${SITE_URL}${cleanPath}`,
-      lastmod,
-      changefreq: 'weekly',
-      priority: '0.85',
-      images: [
-        {
-          loc: imageUrl,
-          title: `${property.title} - ${property.price} (${property.titleDeed || 'Verified C of O'})`,
-          caption: `${property.title} located at ${property.address || 'Abakaliki, Ebonyi State'}. ${property.description || ''}`.trim(),
-        },
-      ],
-    }
-  })
+      return {
+        loc: `${SITE_URL}${cleanPath}`,
+        lastmod,
+        changefreq: 'weekly',
+        priority: '0.85',
+        images: [
+          {
+            loc: imageUrl,
+            title: `${property.title} - ${property.price} (${property.titleDeed || 'Verified C of O'})`,
+            caption: `${property.title} located at ${property.address || 'Abakaliki, Ebonyi State'}. ${property.description || ''}`.trim(),
+          },
+        ],
+      }
+    })
 
   const allRoutes = [...staticRoutes, ...propertyRoutes]
 
@@ -111,22 +113,43 @@ ${urlEntries}
 `
 }
 
-function writeSitemapFiles() {
+export function generateCloudflareRedirects() {
+  const lines = [
+    '/all-lands /lands/ 301',
+    '/all-lands/ /lands/ 301',
+    '/properties /lands/ 301',
+    '/properties/ /lands/ 301',
+    '/privacy-policy /privacy/ 301',
+    '/privacy-policy/ /privacy/ 301',
+    '/terms-of-service /terms/ 301',
+    '/terms-of-service/ /terms/ 301',
+  ]
+  return `${lines.join('\n')}\n`
+}
+
+export function writeSitemapFiles() {
   const xml = generateSitemapXml()
   const publicSitemapPath = path.join(rootDir, 'public', 'sitemap.xml')
 
   fs.mkdirSync(path.dirname(publicSitemapPath), { recursive: true })
   fs.writeFileSync(publicSitemapPath, xml, 'utf8')
+  fs.writeFileSync(path.join(rootDir, 'public', '_redirects'), generateCloudflareRedirects(), 'utf8')
 
   const distDir = path.join(rootDir, 'dist')
   if (fs.existsSync(distDir)) {
-    const distSitemapPath = path.join(distDir, 'sitemap.xml')
-    fs.writeFileSync(distSitemapPath, xml, 'utf8')
+    fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf8')
+    fs.writeFileSync(path.join(distDir, '_redirects'), generateCloudflareRedirects(), 'utf8')
   }
 
-  console.log(
-    `[sitemap] Generated dynamic sitemap.xml with ${4 + properties.length} clean URLs (4 static pages + ${properties.length} property pages).`
-  )
+  return {
+    count: 4 + properties.length,
+    publicSitemapPath,
+  }
 }
 
-writeSitemapFiles()
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const res = writeSitemapFiles()
+  console.log(
+    `[sitemap] Generated dynamic sitemap.xml with ${res.count} clean URLs (4 static pages + ${properties.length} property pages).`
+  )
+}

@@ -1,7 +1,9 @@
 import React from 'react'
-import { landBuyerGuideSteps } from '../data/listings'
+import { landBuyerGuideSteps, properties } from '../data/listings'
+import { getPropertyUrlPath } from '../utils/seo'
+import { trackLeadAction } from '../utils/tracker'
 
-export default function LandBuyerGuide({ onViewAllLands, onOpenContact }) {
+export default function LandBuyerGuide({ onViewAllLands, onOpenContact, onSelectProperty }) {
   const whatsappGuideMsg = encodeURIComponent(
     'Hello Christian, I would like to learn more about verifying C of O titles and acquiring land in Abakaliki, Ebonyi State.'
   )
@@ -22,7 +24,12 @@ export default function LandBuyerGuide({ onViewAllLands, onOpenContact }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-12">
+        {/* Answer-First Factual Summary for AI & Human Scanners */}
+        <div className="max-w-4xl mx-auto mt-6 bg-sand-50 border border-sand-200 rounded-2xl p-5 sm:p-6 text-sm sm:text-base text-ink-700 leading-relaxed">
+          <strong className="text-ink">Direct Summary:</strong> Buying verified land in Abakaliki and Ebonyi State takes four steps: select a growth corridor (GRA, Centenary City, International Market, or Ntezi), chart the survey coordinates at the Ebonyi State Ministry of Lands, pay exclusively into corporate bank accounts, and receive numbered boundary beacons plus a Deed of Assignment.
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mt-10">
           {landBuyerGuideSteps.map((item) => (
             <article
               key={item.step}
@@ -48,16 +55,63 @@ export default function LandBuyerGuide({ onViewAllLands, onOpenContact }) {
           ))}
         </div>
 
+        {/* Ebonyi Estate Comparison Table (GEO / AI Zero-Click Comparison) */}
+        <div className="mt-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <h3 className="font-display text-2xl font-semibold text-ink">
+                How do Abakaliki and Ebonyi land estates compare by price and title?
+              </h3>
+              <p className="text-sm text-ink-600 mt-1">
+                Verified residential, commercial, and land-banking layouts with transparent title documentation.
+              </p>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto border border-sand-200 rounded-2xl bg-white">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead className="bg-sand-100 text-ink">
+                <tr>
+                  <th scope="col" className="py-3.5 px-4 font-semibold">Estate Portfolio</th>
+                  <th scope="col" className="py-3.5 px-4 font-semibold">Corridor / City</th>
+                  <th scope="col" className="py-3.5 px-4 font-semibold">Price</th>
+                  <th scope="col" className="py-3.5 px-4 font-semibold">Plots Available</th>
+                  <th scope="col" className="py-3.5 px-4 font-semibold">Layout Area</th>
+                  <th scope="col" className="py-3.5 px-4 font-semibold">Title Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-sand-200">
+                {properties.map((prop) => (
+                  <tr key={prop.id} className="hover:bg-sand-50 transition-colors">
+                    <td className="py-3.5 px-4 font-semibold text-ink">
+                      <a
+                        href={getPropertyUrlPath(prop)}
+                        onClick={(e) => {
+                          if (onSelectProperty) {
+                            e.preventDefault()
+                            onSelectProperty(prop)
+                          }
+                        }}
+                        className="hover:text-brand-500 underline decoration-sand-300 underline-offset-2"
+                      >
+                        {prop.title}
+                      </a>
+                    </td>
+                    <td className="py-3.5 px-4 text-ink-600">{prop.address}</td>
+                    <td className="py-3.5 px-4 tabular-nums font-semibold text-brand-600 whitespace-nowrap">{prop.price}</td>
+                    <td className="py-3.5 px-4 tabular-nums text-ink-700 whitespace-nowrap">{prop.plots} plots</td>
+                    <td className="py-3.5 px-4 tabular-nums text-ink-600 whitespace-nowrap">{prop.area}</td>
+                    <td className="py-3.5 px-4 text-forest-700 font-medium">{prop.titleDeed.split('(')[0].trim()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* High-Trust Callout Strip for Diaspora & Local Buyers */}
         <div className="mt-10 bg-ink text-white rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-gold-400 mb-2">
-              <span>Ebonyi Ministry of Lands Verifiable</span>
-              <span aria-hidden="true">·</span>
-              <span>Scheduled Physical Site Walks</span>
-              <span aria-hidden="true">·</span>
-              <span>Instant Beacon Allocation</span>
-            </div>
             <h3 className="font-display font-semibold text-xl sm:text-2xl text-white">
               Ready to inspect or chart coordinates for a plot in Abakaliki?
             </h3>
@@ -80,6 +134,7 @@ export default function LandBuyerGuide({ onViewAllLands, onOpenContact }) {
               href={`https://wa.me/2349015075960?text=${whatsappGuideMsg}`}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackLeadAction('whatsapp_click', null)}
               className="px-6 py-3 bg-brand-500 hover:bg-brand-600 text-white font-body font-semibold text-xs sm:text-sm rounded-full transition whitespace-nowrap"
             >
               Request Title Verification
@@ -87,7 +142,10 @@ export default function LandBuyerGuide({ onViewAllLands, onOpenContact }) {
             {onOpenContact && (
               <button
                 type="button"
-                onClick={onOpenContact}
+                onClick={() => {
+                  trackLeadAction('book_walk_click', null)
+                  onOpenContact()
+                }}
                 className="px-5 py-3 border border-white/30 hover:border-white text-white font-body font-semibold text-xs sm:text-sm rounded-full transition cursor-pointer whitespace-nowrap"
               >
                 Book Inspection

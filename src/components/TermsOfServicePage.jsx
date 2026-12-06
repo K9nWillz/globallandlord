@@ -39,7 +39,7 @@ export default function TermsOfServicePage({
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          <nav aria-label="Page Navigation" className="flex items-center gap-3">
             <a
               href="/lands/"
               onClick={(e) => {
@@ -57,12 +57,13 @@ export default function TermsOfServicePage({
             >
               Contact Us
             </button>
-          </div>
+          </nav>
         </div>
       </header>
 
       {/* Main Content Area */}
       <main className="container-app py-12 md:py-16 max-w-4xl mx-auto flex-1">
+        <article>
         <div className="mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-md">
             Legal & Compliance
@@ -71,7 +72,19 @@ export default function TermsOfServicePage({
             Terms of Service
           </h1>
           <p className="mt-2 text-sm text-ink-500">
-            Last Updated: November 2026 • Governing Land Acquisitions Across Nigeria
+            Last Updated: November 2026 • Authored by Christian Onuoha, GlobalLandlord Nigeria
+          </p>
+          <p className="mt-4 text-sm sm:text-base text-ink-700 bg-white border border-sand-200 rounded-2xl p-4 sm:p-5 leading-relaxed">
+            <strong>Direct Summary:</strong> GlobalLandlord facilitates verified land acquisitions across Abakaliki and Ebonyi State under Nigerian real estate law and the{' '}
+            <a
+              href="https://placng.org/lawsofnigeria/laws/L5.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-600 underline font-medium"
+            >
+              Land Use Act (Cap L5 LFN)
+            </a>
+            . All payments require verified corporate bank transfers with zero cash handoffs, and buyers receive survey coordinates for Ministry of Lands charting plus physical beacon allocation upon completion.
           </p>
         </div>
 
@@ -162,6 +175,7 @@ export default function TermsOfServicePage({
             </div>
           </section>
         </div>
+        </article>
       </main>
 
       {/* Footer */}

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { agents } from '../data/listings'
+import { trackLeadAction } from '../utils/tracker'
 import BrandMark from './BrandMark'
 
 const agent = agents[0]
@@ -114,8 +115,8 @@ export default function Footer({
           </p>
           <address className="not-italic mt-6 space-y-2 text-sm">
             <p>25 Nsugbe off Water Works Street, Abakaliki, Ebonyi State</p>
-            <p><a href="tel:+2349015075960" className="hover:text-white transition">+234 901 507 5960</a></p>
-            <p><a href="mailto:support@globallandlord.com" className="hover:text-white transition">support@globallandlord.com</a></p>
+            <p><a href="tel:+2349015075960" onClick={() => trackLeadAction('call_click', null)} className="hover:text-white transition">+234 901 507 5960</a></p>
+            <p><a href="mailto:support@globallandlord.com" onClick={() => trackLeadAction('email_click', null)} className="hover:text-white transition">support@globallandlord.com</a></p>
           </address>
         </div>
 

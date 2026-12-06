@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '../data/listings'
+import { trackLeadAction } from '../utils/tracker'
 import BrandMark from './BrandMark'
 
 export default function Navbar({
@@ -93,7 +94,7 @@ export default function Navbar({
           <BrandMark light={!isLightBar} compact={false} />
         </a>
 
-        {/* Zone 2: Centered 4-link navigation matching hero design */}
+        {/* Zone 2: Centered 4-link navigation */}
         <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8 lg:gap-11">
           {navLinks.map((link) => {
             const isActive = activeId === link.id
@@ -122,6 +123,7 @@ export default function Navbar({
             type="button"
             onClick={() => {
               setMobileOpen(false)
+              trackLeadAction('advisor_modal_open', null, '/')
               onOpenContact?.()
             }}
             className={`hidden md:inline-flex items-center justify-center rounded-full px-6 py-2.5 text-[14px] font-medium transition whitespace-nowrap shrink-0 cursor-pointer ${
@@ -143,47 +145,54 @@ export default function Navbar({
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-primary-nav"
           >
             {mobileOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="md:hidden bg-sand-50 border-t border-sand-200 px-5 py-5 space-y-2 shadow-lg">
-          {navLinks.map((link) => {
-            const isActive = activeId === link.id
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={(e) => handleLinkClick(link, e)}
-                className={`flex items-center justify-between px-3 py-3 rounded-xl font-body text-sm font-medium transition ${
-                  isActive
-                    ? 'bg-brand-50 text-brand-500 font-semibold'
-                    : 'text-ink hover:bg-sand-100'
-                }`}
-              >
-                <span>{link.label}</span>
-                {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />}
-              </a>
-            )
-          })}
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                onOpenContact?.()
-              }}
-              className="w-full rounded-full bg-ink text-sand-50 hover:bg-ink-700 py-3 px-5 text-sm font-medium transition cursor-pointer"
+      {/* Responsive Mobile Navigation Drawer (Always present in initial DOM for crawlability & zero-JS nav discovery) */}
+      <nav
+        id="mobile-primary-nav"
+        aria-label="Mobile Navigation"
+        aria-hidden={!mobileOpen}
+        className={`md:hidden bg-sand-50 border-t border-sand-200 px-5 py-5 space-y-2 shadow-lg ${
+          mobileOpen ? 'block' : 'hidden'
+        }`}
+      >
+        {navLinks.map((link) => {
+          const isActive = activeId === link.id
+          return (
+            <a
+              key={link.id}
+              href={link.href}
+              onClick={(e) => handleLinkClick(link, e)}
+              className={`flex items-center justify-between px-3 py-3 rounded-xl font-body text-sm font-medium transition ${
+                isActive
+                  ? 'bg-brand-50 text-brand-500 font-semibold'
+                  : 'text-ink hover:bg-sand-100'
+              }`}
             >
-              Speak to an Advisor
-            </button>
-          </div>
+              <span>{link.label}</span>
+              {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />}
+            </a>
+          )
+        })}
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false)
+              trackLeadAction('advisor_modal_open', null, '/')
+              onOpenContact?.()
+            }}
+            className="w-full rounded-full bg-ink text-sand-50 hover:bg-ink-700 py-3 px-5 text-sm font-medium transition cursor-pointer"
+          >
+            Speak to an Advisor
+          </button>
         </div>
-      )}
+      </nav>
     </header>
   )
 }

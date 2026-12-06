@@ -155,6 +155,45 @@ export default function AllLandsPage({
             >
               <BrandMark light={false} compact />
             </a>
+
+            <nav aria-label="Catalog Navigation" className="hidden md:flex items-center gap-5 text-xs font-medium text-ink-700 ml-2">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onGoHome()
+                }}
+                className="hover:text-brand-500 transition whitespace-nowrap"
+              >
+                Home
+              </a>
+              <a
+                href="/lands/"
+                className="text-brand-600 font-semibold whitespace-nowrap"
+              >
+                All Lands
+              </a>
+              <a
+                href="/terms/"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onOpenTerms?.()
+                }}
+                className="hover:text-brand-500 transition whitespace-nowrap"
+              >
+                Terms
+              </a>
+              <a
+                href="/privacy/"
+                onClick={(e) => {
+                  e.preventDefault()
+                  onOpenPrivacy?.()
+                }}
+                className="hover:text-brand-500 transition whitespace-nowrap"
+              >
+                Privacy
+              </a>
+            </nav>
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -189,8 +228,8 @@ export default function AllLandsPage({
               <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-white">
                 All Land <span className="text-gold-400">Listings</span>
               </h1>
-              <p className="mt-3 text-sand-200 text-sm md:text-base max-w-2xl leading-relaxed">
-                Filter and sort verified estate layouts and commercial plots across Abakaliki and Ebonyi State with verified C of O and Registered Survey titles.
+              <p className="mt-3 text-sand-100 text-sm md:text-base max-w-3xl leading-relaxed">
+                GlobalLandlord currently lists {properties.length} verified land estates across Abakaliki and Ntezi in Ebonyi State, priced from ₦2,500,000 to ₦110,000,000. Every portfolio includes verifiable survey coordinates, Certificate of Occupancy (C of O) or Registered Layout approval, and instant physical beacon allocation.
               </p>
             </div>
 

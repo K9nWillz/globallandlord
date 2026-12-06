@@ -6,7 +6,8 @@ export default function PropertyModal({
   isFavorite = false,
   onToggleFavorite,
   onShare,
-  onViewAllLands
+  onViewAllLands,
+  onLeadAction
 }) {
   if (!property) return null
 
@@ -100,9 +101,10 @@ export default function PropertyModal({
             )}
             <img 
               src={property.img} 
-              alt={property.title} 
+              alt={property.imageAlt || `${property.title} - ${property.address}`} 
               width={1024}
               height={576}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </picture>
@@ -197,12 +199,14 @@ export default function PropertyModal({
               href={`https://wa.me/2349015075960?text=${whatsappMessage}`}
               target="_blank"
               rel="noreferrer"
+              onClick={() => onLeadAction?.('whatsapp_click', property)}
               className="flex-1 sm:flex-initial px-5 py-2.5 bg-forest-700 hover:bg-forest-800 text-white rounded-full text-xs font-bold shadow-md text-center transition active:scale-95"
             >
               Chat on WhatsApp
             </a>
             <a 
               href="tel:+2349015075960"
+              onClick={() => onLeadAction?.('call_click', property)}
               className="flex-1 sm:flex-initial px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white rounded-full text-xs font-bold shadow-md text-center transition active:scale-95"
             >
               Call Consultant

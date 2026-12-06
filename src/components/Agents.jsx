@@ -34,7 +34,7 @@ export default function Agents() {
                   />
                   <img
                     src={agent.img}
-                    alt={agent.name}
+                    alt={`${agent.name}, ${agent.role} at GlobalLandlord in Abakaliki`}
                     width={715}
                     height={894}
                     loading="lazy"

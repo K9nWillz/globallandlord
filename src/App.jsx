@@ -10,12 +10,11 @@ import Agents from './components/Agents'
 import Testimonials from './components/Testimonials'
 import Footer from './components/Footer'
 import PropertyModal from './components/PropertyModal'
+import PropertyDetailPage from './components/PropertyDetailPage'
 import AllLandsPage from './components/AllLandsPage'
 import TermsOfServicePage from './components/TermsOfServicePage'
 import PrivacyPolicyPage from './components/PrivacyPolicyPage'
-
-const LoginModal = lazy(() => import('./components/LoginModal'))
-const ContactModal = lazy(() => import('./components/ContactModal'))
+import NotFoundPage from './components/NotFoundPage'
 import { properties } from './data/listings'
 import {
   getViewFromLocation,
@@ -23,6 +22,16 @@ import {
   getPropertyUrlPath,
   syncDocumentSeo,
 } from './utils/seo'
+import {
+  initWebVitalsTracker,
+  trackLeadAction,
+  trackPageview,
+  trackPropertyInspect,
+} from './utils/tracker'
+
+const LoginModal = lazy(() => import('./components/LoginModal'))
+const ContactModal = lazy(() => import('./components/ContactModal'))
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'))
 
 export default function App({ initialUrl } = {}) {
   const [currentView, setCurrentView] = useState(() => {
@@ -54,28 +63,60 @@ export default function App({ initialUrl } = {}) {
     }
     return null
   })
+  // Render standalone PropertyDetailPage on direct /lands/:slug/ load or SSR prerender; modal when inspecting from grid
+  const [detailPageMode, setDetailPageMode] = useState(() => {
+    if (initialUrl) {
+      return Boolean(getPropertyFromUrl(initialUrl, '', ''))
+    }
+    if (typeof window !== 'undefined') {
+      return Boolean(
+        getPropertyFromUrl(
+          window.location.pathname,
+          window.location.search,
+          window.location.hash
+        )
+      )
+    }
+    return false
+  })
   const [toastMessage, setToastMessage] = useState('')
 
-  // Favorites state persisted in localStorage
-  const [favorites, setFavorites] = useState(() => {
+  // Favorites state starts empty on SSR/initial render and hydrates from localStorage post-mount
+  const [favorites, setFavorites] = useState(() => new Set())
+
+  useEffect(() => {
     try {
       if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
         const saved = localStorage.getItem('globallandlord_favorites')
         if (saved) {
           const parsed = JSON.parse(saved)
-          return new Set(Array.isArray(parsed) ? parsed : [])
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setFavorites(new Set(parsed))
+          }
         }
       }
-    } catch (e) {
+    } catch {
       // Quiet fallback for non-browser or restricted storage environments
     }
-    return new Set()
-  })
+  }, [])
 
-  // Synchronize document title, meta description, canonical URL, OpenGraph, and JSON-LD schema
+  // Synchronize document title, meta description, canonical URL, OpenGraph, robots, and JSON-LD schema
   useEffect(() => {
     syncDocumentSeo(currentView, selectedProperty)
   }, [currentView, selectedProperty])
+
+  // Deferred cookie-free Web Vitals + initial pageview beacon
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    initWebVitalsTracker(() => window.location.pathname || '/')
+    const pathNow = window.location.pathname || '/'
+    if (currentView !== 'admin' && currentView !== 'not-found') {
+      trackPageview(pathNow, selectedProperty?.slug || null)
+      if (selectedProperty) {
+        trackPropertyInspect(selectedProperty, pathNow)
+      }
+    }
+  }, [])
 
   // Toast notification helper
   const showToast = useCallback((msg) => {
@@ -97,24 +138,26 @@ export default function App({ initialUrl } = {}) {
         showToast(`Removed "${property.title}" from favorites`)
       } else {
         next.add(property.id)
-        showToast(`❤️ Added "${property.title}" to saved favorites!`)
+        trackLeadAction('favorite_save', property.slug)
+        showToast(`Added "${property.title}" to saved favorites!`)
       }
       try {
         if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
           localStorage.setItem('globallandlord_favorites', JSON.stringify(Array.from(next)))
         }
-      } catch (e) {
+      } catch {
         // Storage full or restricted
       }
       return next
     })
   }, [showToast])
 
-  // Share handler using clean, crawlable URL path (/lands/:slug)
+  // Share handler using clean, crawlable URL path (/lands/:slug/)
   const handleShare = useCallback(async (property) => {
     if (!property) return
     const propertyPath = getPropertyUrlPath(property)
     const shareUrl = `${window.location.origin}${propertyPath}`
+    trackLeadAction('share_plot', property.slug)
 
     const shareData = {
       title: `${property.title} | GlobalLandlord`,
@@ -134,7 +177,6 @@ export default function App({ initialUrl } = {}) {
       }
     }
 
-    // Fallback: Copy to clipboard
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(shareUrl)
@@ -150,7 +192,7 @@ export default function App({ initialUrl } = {}) {
         document.body.removeChild(textArea)
       }
       showToast('Link copied to clipboard!')
-    } catch (err) {
+    } catch {
       showToast('Could not copy link.')
     }
   }, [showToast])
@@ -163,8 +205,10 @@ export default function App({ initialUrl } = {}) {
       const matchedProperty = getPropertyFromUrl(pathname, search, hash)
       if (matchedProperty) {
         setSelectedProperty(matchedProperty)
+        setDetailPageMode(true)
       } else {
         setSelectedProperty(null)
+        setDetailPageMode(false)
       }
 
       const nextView = getViewFromLocation(pathname, search, hash)
@@ -187,8 +231,12 @@ export default function App({ initialUrl } = {}) {
         window.history.pushState({}, '', path)
       }
       window.scrollTo({ top: 0, behavior: 'smooth' })
+      if (viewName !== 'admin' && viewName !== 'not-found') {
+        trackPageview(path, null)
+      }
     }
     setSelectedProperty(null)
+    setDetailPageMode(false)
     setCurrentView(viewName)
   }
 
@@ -202,20 +250,25 @@ export default function App({ initialUrl } = {}) {
   const openContact = () => setContactOpen(true)
   const closeContact = () => setContactOpen(false)
 
-  const selectProperty = (property) => {
-    // Ensure we have full property details if clicked from DiscoverProperties carousel
+  const selectProperty = (property, openStandalone = false) => {
     const fullProperty =
       properties.find((p) => p.id === property?.id || p.slug === property?.slug) || property
     setSelectedProperty(fullProperty)
+    setDetailPageMode(Boolean(openStandalone))
 
     if (typeof window !== 'undefined' && fullProperty) {
       const cleanPropertyPath = getPropertyUrlPath(fullProperty)
       window.history.pushState({}, '', cleanPropertyPath)
+      trackPropertyInspect(fullProperty, cleanPropertyPath)
+      if (openStandalone) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
     }
   }
 
   const closeProperty = () => {
     setSelectedProperty(null)
+    setDetailPageMode(false)
     if (typeof window !== 'undefined') {
       const fallbackPath = currentView === 'all-lands' ? '/lands/' : '/'
       window.history.pushState({}, '', fallbackPath)
@@ -232,11 +285,31 @@ export default function App({ initialUrl } = {}) {
         </div>
       )}
 
-      {/* VIEW: All Lands Catalog (/lands) */}
-      {currentView === 'all-lands' && (
-        <AllLandsPage
+      {/* VIEW: Protected Admin Core Trackers (/admin/) */}
+      {currentView === 'admin' && (
+        <Suspense fallback={<div className="p-8 text-center text-sm text-ink-500">Loading admin trackers…</div>}>
+          <AdminDashboard onGoHome={goToHome} />
+        </Suspense>
+      )}
+
+      {/* VIEW: 404 Not Found */}
+      {currentView === 'not-found' && (
+        <NotFoundPage
           onGoHome={goToHome}
-          onSelectProperty={selectProperty}
+          onOpenAllLands={openAllLands}
+          onOpenContact={openContact}
+          onOpenTerms={openTerms}
+          onOpenPrivacy={openPrivacy}
+        />
+      )}
+
+      {/* VIEW: Direct / Prerendered Property Detail Page (/lands/:slug/) */}
+      {currentView === 'all-lands' && selectedProperty && detailPageMode && (
+        <PropertyDetailPage
+          property={selectedProperty}
+          onGoHome={goToHome}
+          onOpenAllLands={openAllLands}
+          onSelectProperty={(prop) => selectProperty(prop, true)}
           favorites={favorites}
           onToggleFavorite={handleToggleFavorite}
           onShare={handleShare}
@@ -246,7 +319,21 @@ export default function App({ initialUrl } = {}) {
         />
       )}
 
-      {/* VIEW: Terms of Service (/terms) */}
+      {/* VIEW: All Lands Catalog (/lands/) */}
+      {currentView === 'all-lands' && !(selectedProperty && detailPageMode) && (
+        <AllLandsPage
+          onGoHome={goToHome}
+          onSelectProperty={(prop) => selectProperty(prop, false)}
+          favorites={favorites}
+          onToggleFavorite={handleToggleFavorite}
+          onShare={handleShare}
+          onOpenContact={openContact}
+          onOpenTerms={openTerms}
+          onOpenPrivacy={openPrivacy}
+        />
+      )}
+
+      {/* VIEW: Terms of Service (/terms/) */}
       {currentView === 'terms' && (
         <TermsOfServicePage
           onGoHome={goToHome}
@@ -256,7 +343,7 @@ export default function App({ initialUrl } = {}) {
         />
       )}
 
-      {/* VIEW: Privacy Policy (/privacy) */}
+      {/* VIEW: Privacy Policy (/privacy/) */}
       {currentView === 'privacy' && (
         <PrivacyPolicyPage
           onGoHome={goToHome}
@@ -281,10 +368,11 @@ export default function App({ initialUrl } = {}) {
             <Hero
               onOpenAllLands={openAllLands}
               onOpenContact={openContact}
+              onTrackAction={(action) => trackLeadAction(action, null, '/')}
             />
 
             <FeaturedProperties
-              onSelectProperty={selectProperty}
+              onSelectProperty={(prop) => selectProperty(prop, false)}
               onViewAllLands={openAllLands}
               favorites={favorites}
               onToggleFavorite={handleToggleFavorite}
@@ -294,7 +382,7 @@ export default function App({ initialUrl } = {}) {
             <WhyChooseUs />
 
             <DiscoverProperties
-              onSelectProperty={selectProperty}
+              onSelectProperty={(prop) => selectProperty(prop, false)}
               favorites={favorites}
               onToggleFavorite={handleToggleFavorite}
               onShare={handleShare}
@@ -303,6 +391,7 @@ export default function App({ initialUrl } = {}) {
             <LandBuyerGuide
               onViewAllLands={openAllLands}
               onOpenContact={openContact}
+              onSelectProperty={(prop) => selectProperty(prop, true)}
             />
 
             <Agents />
@@ -331,15 +420,18 @@ export default function App({ initialUrl } = {}) {
         </Suspense>
       )}
 
-      {/* ==================== PROPERTY MODAL ==================== */}
-      <PropertyModal
-        property={selectedProperty}
-        onClose={closeProperty}
-        isFavorite={selectedProperty ? favorites.has(selectedProperty.id) : false}
-        onToggleFavorite={handleToggleFavorite}
-        onShare={handleShare}
-        onViewAllLands={openAllLands}
-      />
+      {/* ==================== PROPERTY MODAL (Quick Inspection Overlay) ==================== */}
+      {!detailPageMode && (
+        <PropertyModal
+          property={selectedProperty}
+          onClose={closeProperty}
+          isFavorite={selectedProperty ? favorites.has(selectedProperty.id) : false}
+          onToggleFavorite={handleToggleFavorite}
+          onShare={handleShare}
+          onViewAllLands={openAllLands}
+          onLeadAction={(action, prop) => trackLeadAction(action, prop?.slug || null)}
+        />
+      )}
 
       {/* ==================== CONTACT MODAL ==================== */}
       {contactOpen && (

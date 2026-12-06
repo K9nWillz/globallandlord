@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage({
             </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          <nav aria-label="Page Navigation" className="flex items-center gap-3">
             <a
               href="/lands/"
               onClick={(e) => {
@@ -57,12 +57,13 @@ export default function PrivacyPolicyPage({
             >
               Contact Us
             </button>
-          </div>
+          </nav>
         </div>
       </header>
 
       {/* Main Content Area */}
       <main className="container-app py-12 md:py-16 max-w-4xl mx-auto flex-1">
+        <article>
         <div className="mb-10">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-md">
             Privacy & Trust
@@ -71,7 +72,19 @@ export default function PrivacyPolicyPage({
             Privacy Policy
           </h1>
           <p className="mt-2 text-sm text-ink-500">
-            Compliant with Nigeria Data Protection Act (NDPA) 2023 • Effective November 2026
+            Compliant with Nigeria Data Protection Act (NDPA) 2023 • Reviewed by Christian Onuoha
+          </p>
+          <p className="mt-4 text-sm sm:text-base text-ink-700 bg-white border border-sand-200 rounded-2xl p-4 sm:p-5 leading-relaxed">
+            <strong>Direct Summary:</strong> GlobalLandlord processes client contact and KYC details solely to draft Deeds of Assignment, Survey Plans, and C of O transfers in compliance with the{' '}
+            <a
+              href="https://ndpc.gov.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand-600 underline font-medium"
+            >
+              Nigeria Data Protection Commission (NDPC)
+            </a>
+            . We never sell or rent personal data and use cookie-free aggregate page analytics without storing personal profiles.
           </p>
         </div>
 
@@ -161,6 +174,7 @@ export default function PrivacyPolicyPage({
             </div>
           </section>
         </div>
+        </article>
       </main>
 
       {/* Footer */}
