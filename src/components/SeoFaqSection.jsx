@@ -31,11 +31,11 @@ export default function SeoFaqSection({ onOpenContact }) {
     <section
       id="faq"
       aria-labelledby="faq-section-heading"
-      className="py-20 bg-white border-t border-gray-100"
+      className="py-20 bg-white border-t border-sand-200 scroll-mt-24"
     >
       <div className="container-app max-w-4xl mx-auto">
         <div className="section-title">
-          <p className="text-xs font-display font-bold uppercase tracking-widest text-brand-500 mb-2">
+          <p className="text-xs font-body font-bold uppercase tracking-widest text-brand-500 mb-2">
             Frequently Asked Questions
           </p>
           <h2 id="faq-section-heading" className="text-balance">
@@ -50,13 +50,13 @@ export default function SeoFaqSection({ onOpenContact }) {
           <button
             type="button"
             onClick={handleToggleAll}
-            className="text-xs font-display font-semibold text-gray-600 hover:text-brand-500 transition cursor-pointer"
+            className="text-xs font-body font-semibold text-ink-600 hover:text-brand-500 transition cursor-pointer"
           >
             {allExpanded ? 'Collapse Answers' : 'Expand All Answers'}
           </button>
         </div>
 
-        <div className="divide-y divide-gray-200 border-t border-b border-gray-200">
+        <div className="divide-y divide-sand-200 border-t border-b border-sand-200">
           {seoFaqs.map((faq, idx) => {
             const isOpen = openIds.has(faq.id)
             return (
@@ -67,7 +67,7 @@ export default function SeoFaqSection({ onOpenContact }) {
                     onClick={() => toggleFaq(faq.id)}
                     aria-expanded={isOpen}
                     aria-controls={`faq-answer-${faq.id}`}
-                    className="w-full flex items-start justify-between gap-4 text-left font-display font-bold text-base sm:text-lg text-gray-900 hover:text-brand-500 transition cursor-pointer"
+                    className="w-full flex items-start justify-between gap-4 text-left font-body font-bold text-base sm:text-lg text-ink hover:text-brand-500 transition cursor-pointer"
                   >
                     <span className="flex items-baseline gap-3">
                       <span className="text-xs font-extrabold text-brand-500 tabular-nums shrink-0">
@@ -96,8 +96,8 @@ export default function SeoFaqSection({ onOpenContact }) {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-gray-50 rounded-xl p-5 border border-gray-100">
-          <p className="text-sm text-gray-700">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-sand-50 rounded-2xl p-5 border border-sand-200">
+          <p className="text-sm text-ink-600">
             Have a specific question about C of O charting, survey beacons, or diaspora power of attorney?
           </p>
           <div className="flex items-center gap-3 shrink-0">
@@ -105,7 +105,7 @@ export default function SeoFaqSection({ onOpenContact }) {
               href="https://wa.me/2349015075960?text=Hello%20Christian%2C%20I%20have%20a%20question%20about%20buying%20verified%20land%20in%20Abakaliki%2C%20Ebonyi%20State."
               target="_blank"
               rel="noreferrer"
-              className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-display font-semibold text-xs rounded-lg transition whitespace-nowrap"
+              className="px-5 py-2.5 bg-forest-700 hover:bg-forest-800 text-white font-body font-semibold text-xs rounded-full transition whitespace-nowrap"
             >
               Ask on WhatsApp
             </a>
@@ -113,7 +113,7 @@ export default function SeoFaqSection({ onOpenContact }) {
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="px-4 py-2.5 bg-ink hover:bg-gray-800 text-white font-display font-semibold text-xs rounded-lg transition cursor-pointer whitespace-nowrap"
+                className="px-5 py-2.5 bg-ink hover:bg-ink-700 text-white font-body font-semibold text-xs rounded-full transition cursor-pointer whitespace-nowrap"
               >
                 Contact Consultant
               </button>

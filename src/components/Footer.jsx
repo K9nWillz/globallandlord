@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { agents } from '../data/listings'
+import BrandMark from './BrandMark'
 
 const agent = agents[0]
 const INSTAGRAM_URL = 'https://www.instagram.com/christian_onuoha2.0?stkn=MXNyZjRvNW01amh1NQ=='
@@ -91,7 +92,7 @@ export default function Footer({
   }
 
   return (
-    <footer id="contact" className="bg-ink text-white/80 relative">
+    <footer id="contact" className="bg-ink text-white/80 relative scroll-mt-24">
       {toast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-sm font-display font-semibold px-5 py-2.5 rounded-md shadow-lg z-50">
           {toast}
@@ -103,11 +104,12 @@ export default function Footer({
           <a 
             href="/" 
             onClick={handleHomeClick}
-            className="font-display font-extrabold text-xl text-white inline-block"
+            className="inline-block"
+            aria-label="GlobalLandlord Home"
           >
-            Global<span className="text-brand-400">Landlord</span>
+            <BrandMark light />
           </a>
-          <p className="mt-4 text-sm leading-relaxed">
+          <p className="mt-4 text-sm text-sand-200 leading-relaxed">
             Helping Young Africans &amp; Diaspora Investors Own Verified C of O Real Estate Assets Across Ebonyi State &amp; Nigeria.
           </p>
           <address className="not-italic mt-6 space-y-2 text-sm">
@@ -212,8 +214,8 @@ export default function Footer({
         </div>
 
         <div>
-          <h3 className="text-white font-display font-bold mb-4">Newsletter</h3>
-          <p className="text-sm mb-4">Get the latest verified Ebonyi land listings and diaspora offers in your inbox.</p>
+          <h3 className="text-white font-body font-bold mb-4">Newsletter</h3>
+          <p className="text-sm text-sand-200 mb-4">Get the latest verified Ebonyi land listings and diaspora offers in your inbox.</p>
           <form className="flex" onSubmit={handleSubscribe}>
             <input
               type="email"
@@ -221,13 +223,13 @@ export default function Footer({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               aria-label="Email address for newsletter"
-              className="min-w-0 flex-1 rounded-l-md px-4 py-2.5 text-sm text-ink focus:outline-none"
+              className="min-w-0 flex-1 rounded-l-full px-4 py-2.5 text-sm text-ink bg-sand-50 focus:outline-none"
               required
             />
             <button
               type="submit"
               disabled={submitting}
-              className="shrink-0 rounded-r-md bg-brand-500 px-4 text-sm font-display font-semibold text-white hover:bg-brand-600 transition disabled:opacity-60 cursor-pointer"
+              className="shrink-0 rounded-r-full bg-brand-500 px-5 text-sm font-body font-semibold text-white hover:bg-brand-600 transition disabled:opacity-60 cursor-pointer"
             >
               {submitting ? '...' : 'Subscribe'}
             </button>

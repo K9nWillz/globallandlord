@@ -88,3 +88,22 @@ test('llms.txt and ai-catalog.json / ard.json pass agentic browsing structure ch
     assert.equal(parsed.host?.displayName, 'GlobalLandlord')
   }
 })
+
+test('copy complies with no-drone policy and updated How to Buy Verified Land section heading', () => {
+  const listingsSrc = fs.readFileSync(path.resolve('src/data/listings.js'), 'utf8')
+  const guideSrc = fs.readFileSync(path.resolve('src/components/LandBuyerGuide.jsx'), 'utf8')
+  const termsSrc = fs.readFileSync(path.resolve('src/components/TermsOfServicePage.jsx'), 'utf8')
+  const privacySrc = fs.readFileSync(path.resolve('src/components/PrivacyPolicyPage.jsx'), 'utf8')
+  const seoSrc = fs.readFileSync(path.resolve('src/utils/seo.js'), 'utf8')
+  const llmsSrc = fs.readFileSync(path.resolve('public/llms.txt'), 'utf8')
+  const indexHtml = fs.readFileSync(path.resolve('index.html'), 'utf8')
+
+  for (const fileText of [listingsSrc, guideSrc, termsSrc, privacySrc, seoSrc, llmsSrc, indexHtml]) {
+    assert.equal(/drone/i.test(fileText), false, 'must not claim drone walkthroughs or footage')
+    assert.equal(/live video|virtual video/i.test(fileText), false, 'must not claim live/virtual video walkthroughs')
+  }
+
+  assert.equal(/Ebonyi State &(?:amp;)? Diaspora Acquisition Protocol/.test(guideSrc), false)
+  assert.match(guideSrc, /How to Buy[\s\S]*Verified Land/)
+})
+

@@ -1,5 +1,6 @@
 import { MapPin, Phone, Mail, X } from 'lucide-react'
 import { agents } from '../data/listings'
+import BrandMark from './BrandMark'
 
 const agent = agents[0]
 
@@ -69,12 +70,10 @@ export default function ContactModal({ open, onClose }) {
             <X size={18} strokeWidth={2} />
           </button>
 
-          <p className="font-display font-extrabold text-2xl">
-            Global<span className="text-brand-400">Landlord</span>
-          </p>
+          <BrandMark light />
 
-          <p className="text-sm text-white/80 mt-1">
-            Let's talk about your next plot.
+          <p className="text-sm text-sand-200 mt-2">
+            Speak with an advisor or book a site walk.
           </p>
         </div>
 

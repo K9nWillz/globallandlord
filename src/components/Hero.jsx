@@ -1,93 +1,81 @@
-import { useState } from 'react'
+import React from 'react'
 
-const words = ['House', 'Apartment', 'Plaza', "Asset"]
-
-export default function Hero() {
-  const [tab, setTab] = useState('sale')
+export default function Hero({ onOpenAllLands, onOpenContact }) {
+  const handleExploreClick = (e) => {
+    if (onOpenAllLands) {
+      e.preventDefault()
+      onOpenAllLands()
+    }
+  }
 
   return (
     <section
       id="home"
-      className="relative flex items-center min-h-[720px] pt-20 bg-ink overflow-hidden"
+      aria-label="GlobalLandlord Hero"
+      className="relative flex flex-col justify-end items-center min-h-[640px] sm:min-h-[700px] lg:h-[100svh] lg:min-h-[760px] lg:max-h-[940px] bg-sand-100 overflow-hidden"
     >
       <picture>
         <source
           type="image/webp"
-          srcSet="/Assets/BG-768.webp 768w, /Assets/BG.webp 1376w"
+          srcSet="/Assets/hero-estate-768.webp 768w, /Assets/hero-estate.webp 1376w"
           sizes="100vw"
         />
         <img
-          src="/Assets/BG.jpg"
-          alt=""
-          aria-hidden="true"
+          src="/assets/aistudio/1796534331338_572e7bea.jpg"
+          alt="Aerial sunset view of surveyed plots, concrete estate roads, and developing villas at GlobalLandlord"
           width={1376}
           height={768}
           loading="eager"
           decoding="sync"
           fetchpriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[52%_center] sm:object-center"
         />
       </picture>
+
+      {/* Subtle top-left corner tint so stacked white wordmark stays crisp against bright morning mist */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c]/55 to-[#0a0a0c]/75"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_38%_22%_at_12%_7%,rgba(18,22,16,0.36)_0%,rgba(18,22,16,0)_100%)]"
       />
-      <div className="container-app w-full py-20 relative z-10">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight">
-            Find The Perfect
-            <br />
-            <span className="text-brand-400">{words[3]}</span>
-          </h1>
-          <p className="mt-4 text-white/90 text-lg">
-            We have wonderful assets waiting for you.
-          </p>
-        </div>
 
-       {/*  <div className="mt-10 bg-white rounded-xl shadow-xl overflow-hidden max-w-4xl">
-          <div className="flex border-b">
-            {['sale', 'rent'].map((t) => (
-              <button
-                key={t}
-                onClick={() => setTab(t)}
-                className={`flex-1 py-4 font-display font-semibold text-sm uppercase tracking-wide transition ${
-                  tab === t
-                    ? 'bg-brand-500 text-white'
-                    : 'bg-gray-50 text-gray-500 hover:bg-gray-100'
-                }`}
-              >
-                For {t === 'sale' ? 'Sale' : 'Rent'}
-              </button>
-            ))}
-          </div>
+      {/* Atmospheric contrast scrim concentrated behind lower-center headline and buttons while keeping upper sky bright */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_88%_60%_at_50%_76%,rgba(14,17,12,0.74)_0%,rgba(14,17,12,0.34)_56%,rgba(14,17,12,0)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-1/2 sm:h-2/5 bg-gradient-to-t from-[#121510]/72 via-[#121510]/32 to-transparent"
+      />
 
-          <form
-            className="p-5 grid grid-cols-1 md:grid-cols-4 gap-3"
-            onSubmit={(e) => e.preventDefault()}
+      <div className="container-app w-full relative z-10 pb-14 sm:pb-16 lg:pb-20 pt-28 flex flex-col items-center text-center">
+        <h1 className="font-display font-medium text-white tracking-[-0.015em] leading-[1.06] text-[42px] sm:text-[58px] lg:text-[70px] [text-shadow:0_2px_24px_rgba(0,0,0,0.48)] max-w-3xl text-balance">
+          Own Land.
+          <br />
+          Build Your Future.
+        </h1>
+
+        <p className="mt-3.5 sm:mt-4 text-[#F6F5F0] text-[15px] sm:text-[18px] font-normal tracking-[0.005em] [text-shadow:0_2px_14px_rgba(0,0,0,0.68)] max-w-xl">
+          Surveyed plots and properties ready for development.
+        </p>
+
+        <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+          <a
+            href="/lands/"
+            onClick={handleExploreClick}
+            className="w-full max-w-[240px] sm:w-auto inline-flex items-center justify-center rounded-full bg-[#ECEAE0] hover:bg-white text-ink font-body font-medium text-sm sm:text-[15px] px-7 py-3.5 shadow-[0_6px_24px_rgba(0,0,0,0.25)] transition whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <input
-              type="text"
-              placeholder="Enter keyword..."
-              className="md:col-span-2 rounded-md border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
-            />
-            <select className="rounded-md border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
-              <option>Property Type</option>
-              <option>Land</option>
-              <option>Apartment</option>
-              <option>Other</option>
-            </select>
-            <select className="rounded-md border border-gray-200 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
-              <option>Location</option>
-              <option>Abakaliki</option>
-              <option>Enugu</option>
-              <option>Ibadan</option>
-              <option>Abuja</option>
-            </select>
-            <button type="submit" className="btn-brand md:col-span-4 mt-1">
-              Search Now
-            </button>
-          </form>
-        </div> */}
+            Explore Properties
+          </a>
+
+          <button
+            type="button"
+            onClick={() => onOpenContact?.()}
+            className="w-full max-w-[240px] sm:w-auto inline-flex items-center justify-center rounded-full bg-[rgba(32,36,28,0.72)] hover:bg-[rgba(22,25,20,0.88)] backdrop-blur-md border border-white/35 text-[#F6F5F0] font-body font-medium text-sm sm:text-[15px] px-7 py-3.5 shadow-[0_6px_24px_rgba(0,0,0,0.2)] transition whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Book a Site Walk
+          </button>
+        </div>
       </div>
     </section>
   )

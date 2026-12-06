@@ -19,7 +19,7 @@ export default function Testimonials() {
   const t = testimonials[index]
 
   return (
-    <section className="py-20 bg-gray-50" aria-labelledby="testimonials-heading">
+    <section className="py-20 bg-sand-50 border-t border-sand-200" aria-labelledby="testimonials-heading">
       <div className="container-app">
         <div className="section-title">
           <h2 id="testimonials-heading">
@@ -29,18 +29,18 @@ export default function Testimonials() {
         </div>
 
         <div className="max-w-2xl mx-auto text-center">
-          <blockquote className="text-lg text-gray-600 italic leading-relaxed">
+          <blockquote className="text-lg text-ink-600 italic leading-relaxed">
             &ldquo;{t.quote}&rdquo;
           </blockquote>
           <div className="mt-6 flex flex-col items-center gap-2">
             <div
               aria-hidden="true"
-              className="h-14 w-14 rounded-full bg-ink text-white font-display font-bold text-base flex items-center justify-center shadow-sm"
+              className="h-14 w-14 rounded-full bg-ink text-white font-body font-bold text-base flex items-center justify-center shadow-sm"
             >
               {getInitials(t.name)}
             </div>
-            <h3 className="font-display font-bold text-base text-gray-900">{t.name}</h3>
-            <p className="text-sm text-gray-600">{t.city}</p>
+            <h3 className="font-body font-bold text-base text-ink">{t.name}</h3>
+            <p className="text-sm text-ink-500">{t.city}</p>
           </div>
 
           <div className="flex justify-center gap-3 mt-8">
@@ -48,7 +48,7 @@ export default function Testimonials() {
               type="button"
               onClick={prev}
               aria-label="Previous testimonial"
-              className="h-10 w-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-ink hover:text-white transition cursor-pointer"
+              className="h-10 w-10 rounded-full border border-sand-300 bg-white text-ink flex items-center justify-center hover:bg-ink hover:text-white transition cursor-pointer"
             >
               ‹
             </button>
@@ -56,7 +56,7 @@ export default function Testimonials() {
               type="button"
               onClick={next}
               aria-label="Next testimonial"
-              className="h-10 w-10 rounded-full border border-gray-300 flex items-center justify-center hover:bg-ink hover:text-white transition cursor-pointer"
+              className="h-10 w-10 rounded-full border border-sand-300 bg-white text-ink flex items-center justify-center hover:bg-ink hover:text-white transition cursor-pointer"
             >
               ›
             </button>

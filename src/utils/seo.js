@@ -1,7 +1,7 @@
 import { properties, seoFaqs, agents, testimonials } from '../data/listings.js'
 
 export const SITE_URL = 'https://thegloballandlord.com'
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/Assets/BG.jpg`
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/aistudio/1796534331338_572e7bea.jpg`
 
 function buildOfferExtras() {
   return {
@@ -138,7 +138,7 @@ export function getRouteSeoMeta(view = 'home', selectedProperty = null) {
     const propPath = getPropertyUrlPath(selectedProperty)
     const canonical = `${SITE_URL}${propPath}`
     const title = `${selectedProperty.title} – ${selectedProperty.price} | Verified C of O Land in ${selectedProperty.city || 'Abakaliki'}, Ebonyi`
-    const description = `${selectedProperty.title} at ${selectedProperty.address}. ${selectedProperty.plots} plots (${selectedProperty.area}) with ${selectedProperty.titleDeed}. Price: ${selectedProperty.price}. Book a physical or diaspora video inspection with GlobalLandlord.`
+    const description = `${selectedProperty.title} at ${selectedProperty.address}. ${selectedProperty.plots} plots (${selectedProperty.area}) with ${selectedProperty.titleDeed}. Price: ${selectedProperty.price}. Book a physical site walk with GlobalLandlord.`
     const ogImage = selectedProperty.img?.startsWith('http')
       ? selectedProperty.img
       : `${SITE_URL}${selectedProperty.img}`

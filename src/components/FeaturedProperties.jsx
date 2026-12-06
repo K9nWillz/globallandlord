@@ -20,7 +20,7 @@ export default function FeaturedProperties({
   }
 
   return (
-    <section id="listings" aria-labelledby="featured-properties-heading" className="py-20 bg-gray-50">
+    <section id="listings" aria-labelledby="featured-properties-heading" className="py-20 bg-sand-50 scroll-mt-24">
       <div className="container-app">
         <div className="section-title">
           <h2 id="featured-properties-heading">

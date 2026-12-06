@@ -269,10 +269,10 @@ export const whyChooseUs = [
 export const landBuyerGuideSteps = [
   {
     step: '01',
-    title: 'Corridor Selection & Live Inspection',
-    subtitle: 'Physical Walkthrough or Geo-Tagged Diaspora Video Call',
+    title: 'Corridor Selection & Site Walk',
+    subtitle: 'Scheduled In-Person Inspection or Proxy Verification',
     description:
-      'Choose a high-growth Ebonyi corridor—GRA Abakaliki for luxury residences, Centenary City for executive estates, International Market for commercial plazas, or Ntezi for high-yield land banking. Book an in-person site visit or a live WhatsApp drone and beacon walkthrough.',
+      'Choose a high-growth Ebonyi corridor—GRA Abakaliki for luxury residences, Centenary City for executive estates, International Market for commercial plazas, or Ntezi for high-yield land banking. Book an in-person site walk with our advisory team or send a trusted representative to inspect on-site.',
   },
   {
     step: '02',
@@ -308,7 +308,7 @@ export const seoFaqs = [
     id: 'faq-2',
     question: 'Can I buy land in Abakaliki while living abroad in the UK, US, Europe, or Canada?',
     answer:
-      'Yes. Over 60% of our investors are Nigerians in the diaspora. We provide live geo-tagged video inspections, aerial drone boundary footage, verifiable survey coordinates, and secure corporate bank transfer channels. You can also appoint a trusted relative or legal representative in Nigeria to attend physical beacon allocation and sign your Deed of Assignment.',
+      'Yes. Over 60% of our investors are Nigerians in the diaspora. We provide verifiable survey coordinates for independent Ministry of Lands charting, pre-inspection estate photos, and secure corporate bank transfer channels. You can also appoint a trusted relative or legal representative in Nigeria to attend a physical site walk, witness beacon allocation, and sign your Deed of Assignment.',
   },
   {
     id: 'faq-3',
@@ -342,7 +342,7 @@ export const seoFaqs = [
   },
   {
     id: 'faq-8',
-    question: 'How do I schedule a physical or virtual site inspection with Christian Onuoha?',
+    question: 'How do I schedule a physical site walk with Christian Onuoha?',
     answer:
       'You can schedule an inspection immediately by clicking the "Chat on WhatsApp" button on any listing, calling +234 901 507 5960, or visiting our corporate office at 25 Nsugbe off Water Works Street, Abakaliki, Ebonyi State.',
   },
@@ -428,9 +428,8 @@ export const testimonials = [
 ]
 
 export const navLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'Listings', href: '/lands/' },
-  { label: 'Buyer Guide', href: '/#buyer-guide' },
-  { label: 'Sales Partners', href: '/#agents' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'properties', label: 'Properties', href: '#listings' },
+  { id: 'progress', label: 'Progress', href: '#buyer-guide' },
+  { id: 'title-guide', label: 'Title Guide', href: '#faq' },
+  { id: 'contact', label: 'Contact', href: '#contact' },
 ]

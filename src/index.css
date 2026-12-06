@@ -4,17 +4,11 @@
 
 html {
   scroll-behavior: smooth;
+  background-color: #FAF9F5;
 }
 
 body {
-  @apply font-body text-ink;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  @apply font-display;
+  @apply font-body text-ink bg-sand-50 antialiased;
 }
 
 .container-app {
@@ -26,7 +20,7 @@ h4 {
 }
 
 .section-title h2 {
-  @apply text-3xl md:text-4xl font-extrabold tracking-tight;
+  @apply font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink;
 }
 
 .section-title h2 span {
@@ -34,17 +28,17 @@ h4 {
 }
 
 .section-title p {
-  @apply mt-3 text-gray-600;
+  @apply mt-3 text-ink-500;
 }
 
 .btn-brand-sec {
-  @apply inline-flex items-center justify-center rounded-md bg-amber-700 px-6 py-3 font-display font-semibold text-white transition hover:bg-amber-800;
+  @apply inline-flex items-center justify-center rounded-full bg-gold-600 px-7 py-3 font-body font-semibold text-white transition hover:bg-gold-500;
 }
 
 .btn-brand {
-  @apply inline-flex items-center justify-center rounded-md bg-brand-500 px-6 py-3 font-display font-semibold text-white transition hover:bg-brand-600;
+  @apply inline-flex items-center justify-center rounded-full bg-brand-500 px-7 py-3 font-body font-semibold text-white transition hover:bg-brand-600;
 }
 
 .btn-outline {
-  @apply inline-flex items-center justify-center rounded-md border border-white/70 px-6 py-3 font-display font-semibold text-white transition hover:bg-white hover:text-ink;
+  @apply inline-flex items-center justify-center rounded-full border border-white/70 px-7 py-3 font-body font-semibold text-white transition hover:bg-white hover:text-ink;
 }

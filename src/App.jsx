@@ -223,7 +223,7 @@ export default function App({ initialUrl } = {}) {
   }
 
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden w-full text-ink font-body">
+    <div className="min-h-screen bg-sand-50 overflow-x-hidden w-full text-ink font-body">
 
       {/* Floating Global Action Toast */}
       {toastMessage && (
@@ -278,7 +278,10 @@ export default function App({ initialUrl } = {}) {
           />
 
           <main>
-            <Hero />
+            <Hero
+              onOpenAllLands={openAllLands}
+              onOpenContact={openContact}
+            />
 
             <FeaturedProperties
               onSelectProperty={selectProperty}

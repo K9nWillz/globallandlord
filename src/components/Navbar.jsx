@@ -1,184 +1,187 @@
 import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { navLinks } from '../data/listings'
+import BrandMark from './BrandMark'
 
-export default function Navbar({ 
-  onOpenLogin, 
-  onOpenContact, 
+export default function Navbar({
+  onOpenContact,
   onOpenAllLands,
   onGoHome,
-  currentView = 'home'
+  currentView = 'home',
 }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeId, setActiveId] = useState('properties')
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40)
     }
 
-    window.addEventListener('scroll', onScroll)
-
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   const scrollToSectionOnHome = (sectionId) => {
+    const cleanId = sectionId.replace(/^#/, '')
     if (currentView !== 'home' && onGoHome) {
       onGoHome()
       setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+        document.getElementById(cleanId)?.scrollIntoView({ behavior: 'smooth' })
       }, 150)
     } else {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      document.getElementById(cleanId)?.scrollIntoView({ behavior: 'smooth' })
     }
   }
 
   const handleLinkClick = (link, e) => {
-    const label = link.label?.toLowerCase() || ''
+    e.preventDefault()
+    setMobileOpen(false)
+    setActiveId(link.id)
 
-    if (label.includes('contact')) {
-      e.preventDefault()
-      e.stopPropagation()
-      setMobileOpen(false)
-      if (onOpenContact) {
-        onOpenContact()
-      }
-      return
-    }
-
-    if (label.includes('listings') || label.includes('all lands')) {
-      e.preventDefault()
-      e.stopPropagation()
-      setMobileOpen(false)
-      if (onOpenAllLands) {
+    if (link.id === 'properties') {
+      if (currentView !== 'home' && onOpenAllLands) {
         onOpenAllLands()
+      } else {
+        scrollToSectionOnHome('listings')
       }
       return
     }
 
-    if (label.includes('home')) {
-      e.preventDefault()
-      e.stopPropagation()
-      setMobileOpen(false)
-      if (onGoHome) {
-        onGoHome()
-      }
-      return
-    }
-
-    if (label.includes('buyer guide')) {
-      e.preventDefault()
-      e.stopPropagation()
-      setMobileOpen(false)
+    if (link.id === 'progress') {
       scrollToSectionOnHome('buyer-guide')
       return
     }
 
-    if (label.includes('sales partners') || label.includes('agents')) {
-      e.preventDefault()
-      e.stopPropagation()
-      setMobileOpen(false)
-      scrollToSectionOnHome('agents')
+    if (link.id === 'title-guide') {
+      scrollToSectionOnHome('faq')
+      return
+    }
+
+    if (link.id === 'contact') {
+      scrollToSectionOnHome('contact')
     }
   }
 
   const handleLogoClick = (e) => {
     e.preventDefault()
+    setMobileOpen(false)
+    setActiveId('properties')
     if (onGoHome) {
       onGoHome()
     }
   }
 
-  // If not on home page, make the navbar background white by default so text is readable
-  const isWhiteNav = scrolled || currentView !== 'home'
+  const isLightBar = scrolled || currentView !== 'home'
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
-        isWhiteNav
-          ? 'bg-white shadow-md'
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        isLightBar
+          ? 'bg-sand-50/95 backdrop-blur-md border-b border-sand-200 shadow-xs'
           : 'bg-transparent'
       }`}
     >
-      <div className="container-app flex items-center justify-between h-20">
-
-        {/* LOGO */}
+      <div className="container-app flex items-center justify-between gap-4 lg:gap-8 h-16 md:h-[86px]">
+        {/* Zone 1: Golden sun-arc emblem + two-line wordmark */}
         <a
           href="/"
           onClick={handleLogoClick}
-          className="font-display font-extrabold text-xl cursor-pointer whitespace-nowrap shrink-0"
+          aria-label="GlobalLandlord Home"
+          className="whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 rounded-md"
         >
-          <span className={isWhiteNav ? 'text-ink' : 'text-white'}>
-            Global
-          </span>
-          <span className={isWhiteNav ? 'text-brand-500' : 'text-brand-400'}>
-            Landlord
-          </span>
+          <BrandMark light={!isLightBar} compact={false} />
         </a>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => handleLinkClick(link, e)}
-              className={`font-display text-sm font-semibold tracking-wide transition cursor-pointer whitespace-nowrap shrink-0 ${
-                isWhiteNav
-                  ? 'text-ink hover:text-brand-500'
-                  : 'text-white hover:text-brand-100'
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Zone 2: Centered 4-link navigation matching hero design */}
+        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8 lg:gap-11">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.id
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleLinkClick(link, e)}
+                className="relative font-body text-[15px] font-medium text-ink hover:text-brand-500 transition-colors cursor-pointer whitespace-nowrap shrink-0 py-1"
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 -bottom-1 -translate-x-1/2 h-1.5 w-1.5 rounded-full bg-brand-500"
+                  />
+                )}
+              </a>
+            )
+          })}
         </nav>
 
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          className="lg:hidden p-2 cursor-pointer"
-          onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileOpen}
-        >
-          <span
-            className={`block w-6 h-0.5 mb-1.5 ${
-              isWhiteNav ? 'bg-ink' : 'bg-white'
+        {/* Zone 3: Speak to an Advisor pill button */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false)
+              onOpenContact?.()
+            }}
+            className={`hidden md:inline-flex items-center justify-center rounded-full px-6 py-2.5 text-[14px] font-medium transition whitespace-nowrap shrink-0 cursor-pointer ${
+              isLightBar
+                ? 'bg-ink text-sand-50 hover:bg-ink-700 shadow-xs'
+                : 'bg-[rgba(40,44,36,0.72)] hover:bg-[rgba(27,30,24,0.88)] backdrop-blur-md border border-white/25 text-[#F6F5F0] shadow-sm'
             }`}
-          />
+          >
+            Speak to an Advisor
+          </button>
 
-          <span
-            className={`block w-6 h-0.5 mb-1.5 ${
-              isWhiteNav ? 'bg-ink' : 'bg-white'
+          <button
+            type="button"
+            className={`md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full transition cursor-pointer ${
+              isLightBar
+                ? 'bg-sand-100 text-ink hover:bg-sand-200'
+                : 'bg-[rgba(40,44,36,0.72)] backdrop-blur-md border border-white/25 text-white hover:bg-[rgba(27,30,24,0.88)]'
             }`}
-          />
-
-          <span
-            className={`block w-6 h-0.5 ${
-              isWhiteNav ? 'bg-ink' : 'bg-white'
-            }`}
-          />
-        </button>
-
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
+          </button>
+        </div>
       </div>
 
-      {/* MOBILE MENU */}
+      {/* Responsive Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t px-5 py-4 space-y-3 shadow-md">
-
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={(e) => handleLinkClick(link, e)}
-              className="block font-display text-sm font-semibold text-ink cursor-pointer hover:text-brand-500"
+        <div className="md:hidden bg-sand-50 border-t border-sand-200 px-5 py-5 space-y-2 shadow-lg">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.id
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleLinkClick(link, e)}
+                className={`flex items-center justify-between px-3 py-3 rounded-xl font-body text-sm font-medium transition ${
+                  isActive
+                    ? 'bg-brand-50 text-brand-500 font-semibold'
+                    : 'text-ink hover:bg-sand-100'
+                }`}
+              >
+                <span>{link.label}</span>
+                {isActive && <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand-500" />}
+              </a>
+            )
+          })}
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false)
+                onOpenContact?.()
+              }}
+              className="w-full rounded-full bg-ink text-sand-50 hover:bg-ink-700 py-3 px-5 text-sm font-medium transition cursor-pointer"
             >
-              {link.label}
-            </a>
-          ))}
-
+              Speak to an Advisor
+            </button>
+          </div>
         </div>
       )}
     </header>

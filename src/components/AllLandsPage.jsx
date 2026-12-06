@@ -4,6 +4,7 @@ import PropertyCard from './PropertyCard'
 import LandBuyerGuide from './LandBuyerGuide'
 import SeoFaqSection from './SeoFaqSection'
 import Footer from './Footer'
+import BrandMark from './BrandMark'
 
 const filterStates = [
   { id: 'all', label: 'All States' },
@@ -125,9 +126,9 @@ export default function AllLandsPage({
   const isUpcomingState = selectedState !== 'all' && selectedState !== 'Ebonyi'
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-between">
+    <div className="min-h-screen bg-sand-50 flex flex-col justify-between">
       {/* Top Header / Sticky Nav */}
-      <header className="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-xs">
+      <header className="sticky top-0 z-30 bg-sand-50/95 backdrop-blur-md border-b border-sand-200 shadow-xs">
         <div className="container-app h-20 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <a
@@ -137,7 +138,7 @@ export default function AllLandsPage({
                 onGoHome()
               }}
               aria-label="Back to home page"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-700 hover:text-brand-500 bg-gray-100 hover:bg-gray-200 px-3.5 py-2 rounded-lg transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink hover:text-brand-500 bg-sand-100 hover:bg-sand-200 px-4 py-2 rounded-full transition cursor-pointer"
             >
               <span>←</span>
               <span>Back to Home</span>
@@ -149,9 +150,10 @@ export default function AllLandsPage({
                 e.preventDefault()
                 onGoHome()
               }}
-              className="font-display font-extrabold text-xl text-ink hidden sm:block cursor-pointer"
+              aria-label="GlobalLandlord Home"
+              className="hidden sm:inline-block cursor-pointer"
             >
-              Global<span className="text-brand-500">Landlord</span>
+              <BrandMark light={false} compact />
             </a>
           </div>
 
@@ -159,14 +161,14 @@ export default function AllLandsPage({
             <button
               type="button"
               onClick={() => setShowOnlyFavorites((v) => !v)}
-              className={`inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer border ${
+              className={`inline-flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-full text-xs font-semibold transition cursor-pointer border ${
                 showOnlyFavorites
                   ? 'bg-brand-50 border-brand-300 text-brand-600'
-                  : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                  : 'bg-white border-sand-200 text-ink-700 hover:bg-sand-100'
               }`}
             >
               <svg
-                className={`h-4 w-4 ${showOnlyFavorites ? 'fill-brand-500 text-brand-500' : 'text-gray-500'}`}
+                className={`h-4 w-4 ${showOnlyFavorites ? 'fill-brand-500 text-brand-500' : 'text-ink-500'}`}
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -181,20 +183,19 @@ export default function AllLandsPage({
 
       {/* Hero Banner for All Lands */}
       <section className="bg-ink text-white py-12 md:py-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#EF4444_1px,transparent_1px)] [background-size:16px_16px]" />
         <div className="container-app relative">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <h1 className="text-3xl md:text-5xl font-black tracking-tight text-white">
-                All Land <span className="text-brand-400">Listings</span>
+              <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight text-white">
+                All Land <span className="text-gold-400">Listings</span>
               </h1>
-              <p className="mt-3 text-gray-300 text-sm md:text-base max-w-2xl leading-relaxed">
+              <p className="mt-3 text-sand-200 text-sm md:text-base max-w-2xl leading-relaxed">
                 Filter and sort verified estate layouts and commercial plots across Abakaliki and Ebonyi State with verified C of O and Registered Survey titles.
               </p>
             </div>
 
             <div className="flex items-center gap-3">
-              <span className="bg-white/10 px-4 py-2 rounded-xl text-xs font-semibold border border-white/10 tabular-nums">
+              <span className="bg-white/10 px-4 py-2 rounded-full text-xs font-semibold border border-white/15 tabular-nums">
                 {properties.length} Verified Plots Available
               </span>
             </div>
@@ -205,7 +206,7 @@ export default function AllLandsPage({
       {/* Main Filter & Listing Section */}
       <main className="container-app py-8 flex-1">
         {/* Filter Controls Bar */}
-        <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 mb-8 space-y-4">
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-sand-200 mb-8 space-y-4">
           {/* Row 1: Search & Sort */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             {/* Search Input */}
@@ -216,10 +217,10 @@ export default function AllLandsPage({
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search by estate name, street, corridor, or landmarks..."
                 aria-label="Search land listings"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
+                className="w-full bg-sand-50 border border-sand-200 rounded-xl pl-10 pr-10 py-2.5 text-sm text-ink placeholder:text-ink-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition"
               />
               <svg
-                className="w-4 h-4 text-gray-600 absolute left-3.5 top-3.5"
+                className="w-4 h-4 text-ink-500 absolute left-3.5 top-3.5"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"
@@ -235,7 +236,7 @@ export default function AllLandsPage({
                   type="button"
                   onClick={() => setSearchTerm('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-3 text-gray-700 hover:text-gray-900 text-xs bg-gray-200 rounded-full h-5 w-5 flex items-center justify-center cursor-pointer"
+                  className="absolute right-3 top-3 text-ink-700 hover:text-ink text-xs bg-sand-200 rounded-full h-5 w-5 flex items-center justify-center cursor-pointer"
                 >
                   ✕
                 </button>
@@ -248,7 +249,7 @@ export default function AllLandsPage({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort properties"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+                className="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
               >
                 <option value="featured">Sort: Featured First</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -264,7 +265,7 @@ export default function AllLandsPage({
                 value={selectedPriceRange}
                 onChange={(e) => setSelectedPriceRange(e.target.value)}
                 aria-label="Filter by price range"
-                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+                className="w-full bg-sand-50 border border-sand-200 rounded-xl px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
               >
                 <option value="all">Price: All Ranges</option>
                 <option value="under10m">Under ₦10,000,000</option>
@@ -275,9 +276,9 @@ export default function AllLandsPage({
           </div>
 
           {/* Row 2: State Filter Pills */}
-          <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-2 border-t border-sand-200 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-              <span className="text-xs font-bold text-gray-600 uppercase tracking-wider mr-1">
+              <span className="text-xs font-bold text-ink-600 uppercase tracking-wider mr-1">
                 State:
               </span>
               {filterStates.map((st) => {
@@ -291,10 +292,10 @@ export default function AllLandsPage({
                     key={st.id}
                     type="button"
                     onClick={() => setSelectedState(st.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 ${
                       isSelected
                         ? 'bg-brand-500 text-white shadow-xs'
-                        : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                        : 'bg-sand-100 hover:bg-sand-200 text-ink-700'
                     }`}
                   >
                     <span>{st.label}</span>
@@ -303,8 +304,8 @@ export default function AllLandsPage({
                         isSelected 
                           ? 'bg-white/20 text-white' 
                           : count > 0 
-                            ? 'bg-gray-200 text-gray-700 font-bold' 
-                            : 'bg-amber-100 text-amber-800'
+                            ? 'bg-sand-200 text-ink-700 font-bold' 
+                            : 'bg-gold-50 text-gold-700'
                       }`}
                     >
                       {count > 0 ? count : 'Soon'}
@@ -330,9 +331,9 @@ export default function AllLandsPage({
 
         {/* Results Header */}
         <div className="flex items-center justify-between mb-6">
-          <p className="text-sm font-semibold text-gray-600">
+          <p className="text-sm font-semibold text-ink-600">
             Showing <span className="text-brand-500 font-bold tabular-nums">{filteredProperties.length}</span> of{' '}
-            <span className="text-gray-900 font-bold tabular-nums">{properties.length}</span> land portfolios
+            <span className="text-ink font-bold tabular-nums">{properties.length}</span> land portfolios
           </p>
 
           {hasActiveFilters && (
@@ -340,7 +341,7 @@ export default function AllLandsPage({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="text-xs text-gray-700 hover:text-gray-900 px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded-md transition cursor-pointer"
+                className="text-xs text-ink-700 hover:text-ink px-3 py-1 bg-sand-200 hover:bg-sand-300 rounded-full transition cursor-pointer"
               >
                 Clear all filters
               </button>
@@ -363,51 +364,51 @@ export default function AllLandsPage({
             ))}
           </div>
         ) : isUpcomingState ? (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-gray-200 shadow-sm max-w-lg mx-auto my-12">
-            <div className="h-16 w-16 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl border border-amber-200">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-sand-200 shadow-sm max-w-lg mx-auto my-12">
+            <div className="h-16 w-16 bg-gold-50 text-gold-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl border border-gold-200">
               📍
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-3 py-1 rounded-md border border-amber-200 inline-block mb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-gold-700 bg-gold-50 px-3 py-1 rounded-md border border-gold-200 inline-block mb-3">
               Coming Soon to {selectedState}
             </span>
-            <h3 className="font-display font-extrabold text-xl text-gray-900 mb-2">
+            <h3 className="font-display font-bold text-xl text-ink mb-2">
               No lands currently listed in {selectedState}
             </h3>
-            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+            <p className="text-sm text-ink-600 mb-6 leading-relaxed">
               We are currently conducting due diligence and boundary layout surveys in {selectedState}. Verified estate portfolios will be added here soon. Contact our consultant for early access or upcoming allocations.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedState('Ebonyi')}
-                className="w-full sm:w-auto px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-display font-semibold text-xs rounded-xl shadow-md transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-body font-semibold text-xs rounded-full shadow-md transition cursor-pointer"
               >
                 View Available Ebonyi Lands ({properties.length})
               </button>
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="w-full sm:w-auto px-5 py-2.5 border border-gray-300 text-gray-700 hover:bg-gray-100 font-display font-semibold text-xs rounded-xl transition cursor-pointer"
+                className="w-full sm:w-auto px-5 py-2.5 border border-sand-300 text-ink hover:bg-sand-100 font-body font-semibold text-xs rounded-full transition cursor-pointer"
               >
                 Inquire / Pre-register
               </button>
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-3xl p-12 text-center border border-gray-200 shadow-sm max-w-lg mx-auto my-12">
+          <div className="bg-white rounded-3xl p-12 text-center border border-sand-200 shadow-sm max-w-lg mx-auto my-12">
             <div className="h-16 w-16 bg-brand-50 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
               🔍
             </div>
-            <h3 className="font-display font-extrabold text-xl text-gray-900 mb-2">
+            <h3 className="font-display font-bold text-xl text-ink mb-2">
               No matching properties found
             </h3>
-            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
+            <p className="text-sm text-ink-600 mb-6 leading-relaxed">
               We couldn't find any land listings that match your current filter criteria. Try adjusting your search keyword or price range.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-display font-semibold text-xs rounded-xl shadow-md transition cursor-pointer"
+              className="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-white font-body font-semibold text-xs rounded-full shadow-md transition cursor-pointer"
             >
               Reset Filters &amp; View All
             </button>

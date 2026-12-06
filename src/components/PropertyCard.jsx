@@ -21,9 +21,9 @@ export default function PropertyCard({
   }
 
   return (
-    <article className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-lg transition group flex flex-col justify-between h-full relative">
+    <article className="bg-white rounded-2xl overflow-hidden shadow-sm border border-sand-200 hover:shadow-lg transition group flex flex-col justify-between h-full relative">
       <div>
-        <div className="relative aspect-[7/5] overflow-hidden bg-gray-100">
+        <div className="relative aspect-[7/5] overflow-hidden bg-sand-100">
           <picture>
             {imgBase && (
               <source
@@ -50,8 +50,8 @@ export default function PropertyCard({
               </span>
             )}
             <span
-              className={`text-xs font-semibold px-3 py-1 rounded text-white shadow-sm ${
-                tag === 'rent' ? 'bg-blue-700' : 'bg-brand-500'
+              className={`text-xs font-semibold px-3 py-1 rounded-full text-white shadow-sm ${
+                tag === 'rent' ? 'bg-forest-700' : 'bg-brand-500'
               }`}
             >
               For {tag === 'rent' ? 'Rent' : 'Sale'}
@@ -60,13 +60,13 @@ export default function PropertyCard({
         </div>
 
         <div className="p-5">
-          <h3 className="font-display font-bold text-lg text-gray-900 line-clamp-1 group-hover:text-brand-500 transition-colors">
+          <h3 className="font-body font-bold text-lg text-ink line-clamp-1 group-hover:text-brand-500 transition-colors">
             <a href={propertyUrl} onClick={handleMoreInfoClick} className="hover:underline">
               {title}
             </a>
           </h3>
           {address && (
-            <p className="text-sm text-gray-600 mt-1 flex items-center gap-1 line-clamp-1">
+            <p className="text-sm text-ink-600 mt-1 flex items-center gap-1 line-clamp-1">
               <svg className="h-4 w-4 text-brand-500 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path
                   fillRule="evenodd"
@@ -79,8 +79,8 @@ export default function PropertyCard({
           )}
 
           {(plots || area) && (
-            <ul className="flex flex-wrap gap-4 text-sm text-gray-600 mt-4 pt-4 border-t border-gray-100">
-              {plots && <li className="font-medium text-gray-800 tabular-nums">{plots} plots</li>}
+            <ul className="flex flex-wrap gap-4 text-sm text-ink-600 mt-4 pt-4 border-t border-sand-200/70">
+              {plots && <li className="font-medium text-ink tabular-nums">{plots} plots</li>}
               {area && <li className="tabular-nums">{area}</li>}
             </ul>
           )}
@@ -88,8 +88,8 @@ export default function PropertyCard({
       </div>
 
       <div className="p-5 pt-0">
-        <div className="pt-4 border-t border-gray-100 flex items-center justify-between gap-3">
-          <span className="font-display font-extrabold text-brand-500 text-sm sm:text-base tabular-nums">
+        <div className="pt-4 border-t border-sand-200/70 flex items-center justify-between gap-3">
+          <span className="font-body font-extrabold text-brand-500 text-sm sm:text-base tabular-nums">
             {price}
           </span>
           
@@ -99,7 +99,7 @@ export default function PropertyCard({
                 href={propertyUrl}
                 onClick={handleMoreInfoClick}
                 aria-label={`Inspect ${title} land details`}
-                className="px-3.5 py-1.5 bg-gray-900 hover:bg-brand-500 text-white text-xs font-bold rounded-lg transition active:scale-95 cursor-pointer shadow-xs whitespace-nowrap inline-block"
+                className="px-4 py-1.5 bg-ink hover:bg-brand-500 text-white text-xs font-semibold rounded-full transition active:scale-95 cursor-pointer shadow-xs whitespace-nowrap inline-block"
               >
                 Inspect Plot
               </a>
